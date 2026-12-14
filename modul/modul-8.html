@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Modul 8: Machine learning dan deep learning · Modul Seismologi TDMRC</title>
+<meta name="description" content="Picking fase otomatis dengan SeisBench dan model PhaseNet.">
+<meta property="og:title" content="Modul 8: Machine learning dan deep learning · Modul Seismologi TDMRC">
+<meta property="og:description" content="Picking fase otomatis dengan SeisBench dan model PhaseNet.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#FFCD2B">
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..100,700..900&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+<a class="skip" href="#isi">Lewati ke isi</a>
+<header class="mod-cover" data-stage="4">
+  <nav class="topnav wrap" aria-label="Utama">
+  <a class="brand" href="../index.html"><span class="brand-mark">TDMRC</span> <span>Modul Seismologi <small>· USK</small></span></a>
+  <ul>
+    <li><a href="../index.html#gelombang">Belajar</a></li>
+    <li><a href="../index.html#peta">Peta gempa</a></li>
+    <li><a href="../index.html#modul">Modul</a></li>
+    <li><a href="../index.html#gabung">Bergabung</a></li>
+  </ul>
+</nav>
+  <div class="wrap">
+    <p class="crumb"><a href="../index.html#modul">Semua modul</a> / Modul 8</p>
+    <h1>Modul 8: Machine learning dan deep learning</h1>
+    <p class="mod-lede">Picking fase otomatis dengan SeisBench dan model PhaseNet.</p>
+    <span class="chip chip--4">Tahap 4 · Lanjutan</span>
+  </div>
+</header>
+<main id="isi" class="wrap doc">
+  <article class="doc-body">
+    <dl class="brief">
+      <div><dt>Tujuan</dt><dd>Memakai machine learning untuk picking fase otomatis dengan SeisBench dan model PhaseNet, lalu membandingkannya dengan picking manual.</dd></div>
+      <div><dt>Bekal</dt><dd>Modul 3 dan 6.</dd></div>
+    </dl>
+    <section id="notebook" aria-labelledby="notebook-h" class="nb-box"><h2 id="notebook-h">Coba di Google Colab</h2>
+      <p>Notebook Python berbahasa Indonesia yang bisa dijalankan di browser, tanpa memasang apa pun. <span data-colab-hint>Unduh notebooknya, buka <a href="https://colab.research.google.com/" rel="noopener">colab.research.google.com</a>, lalu pilih <em>File ▸ Upload notebook</em>.</span></p>
+      <ul class="nb-list"><li><div><strong>SeisBench 1: memakai PhaseNet dan EQTransformer</strong><span>Adaptasi contoh resmi SeisBench (GPL-3.0).</span></div><div class="nb-act"><a class="btn btn-solid btn-sm" data-colab="notebooks/03_seisbench_api_model_phasenet.ipynb" href="https://colab.research.google.com/" hidden rel="noopener">Buka di Colab</a><a class="btn btn-line btn-sm" href="../notebooks/03_seisbench_api_model_phasenet.ipynb" download>Unduh .ipynb</a></div></li><li><div><strong>SeisBench 2: dasar-dasar dataset</strong><span>Adaptasi contoh resmi SeisBench (GPL-3.0).</span></div><div class="nb-act"><a class="btn btn-solid btn-sm" data-colab="notebooks/04_seisbench_dasar_dataset.ipynb" href="https://colab.research.google.com/" hidden rel="noopener">Buka di Colab</a><a class="btn btn-line btn-sm" href="../notebooks/04_seisbench_dasar_dataset.ipynb" download>Unduh .ipynb</a></div></li><li><div><strong>SeisBench 3: picking rekaman panjang, sampai data Aceh</strong><span>Adaptasi contoh resmi SeisBench (GPL-3.0) ditambah data Aceh.</span></div><div class="nb-act"><a class="btn btn-solid btn-sm" data-colab="notebooks/05_seisbench_picking_rekaman_panjang.ipynb" href="https://colab.research.google.com/" hidden rel="noopener">Buka di Colab</a><a class="btn btn-line btn-sm" href="../notebooks/05_seisbench_picking_rekaman_panjang.ipynb" download>Unduh .ipynb</a></div></li></ul>
+    </section>
+    <section id="ide" aria-labelledby="ide-h"><h2 id="ide-h">Mengapa machine learning?</h2>
+<p>Jaringan stasiun modern merekam ribuan gempa kecil per bulan; picking manual tidak lagi cukup. Model deep learning seperti <strong>PhaseNet</strong> dilatih dengan jutaan pick buatan analis, lalu memberi probabilitas kedatangan P dan S untuk setiap sampel seismogram. Hasilnya jauh lebih banyak gempa kecil yang terdeteksi.</p>
+<p><strong>SeisBench</strong> adalah pustaka Python yang menyediakan dataset benchmark dan model siap pakai, dengan cara pakai yang seragam.</p>
+</section>
+    <section id="pasang" aria-labelledby="pasang-h"><h2 id="pasang-h">Pemasangan</h2><pre class="code" data-lang="bash"><code><span class="pr">$ </span>conda activate seis
+<span class="pr">$ </span>conda install -c conda-forge seisbench
+<span class="pr">$ </span>python -c &quot;import seisbench; print(seisbench.__version__)&quot;</code></pre></section>
+    <section id="picking" aria-labelledby="picking-h"><h2 id="picking-h">Picking otomatis dengan PhaseNet</h2><pre class="code" data-lang="python"><code>import seisbench.models as sbm
+from obspy import UTCDateTime
+from obspy.clients.fdsn import Client
+
+<span class="cm"># data contoh dari layanan FDSN GEOFON</span>
+client = Client(&quot;GFZ&quot;)
+t = UTCDateTime(&quot;2007-01-02T05:48:50&quot;)
+st = client.get_waveforms(network=&quot;CX&quot;, station=&quot;PB01&quot;, location=&quot;*&quot;,
+                          channel=&quot;HH?&quot;, starttime=t - 100, endtime=t + 100)
+
+model = sbm.PhaseNet.from_pretrained(&quot;original&quot;)   # bobot lain: &quot;stead&quot;, &quot;instance&quot;, ...
+hasil = model.classify(st, P_threshold=0.3, S_threshold=0.3)
+
+for p in hasil.picks:
+    print(p.trace_id, p.phase, p.peak_time, round(p.peak_value, 2))
+
+prob = model.annotate(st)     # kurva probabilitas P, S, dan noise
+prob.plot()</code></pre>
+<p>Ganti stasiun dan waktu dengan data milikmu sendiri, misalnya dari arsip SDS di server: <code>from obspy.clients.filesystem.sds import Client</code>.</p>
+</section>
+    <section id="banding" aria-labelledby="banding-h"><h2 id="banding-h">Membandingkan dengan picking manual</h2>
+<p>Model hanya berguna bila dievaluasi pada data wilayahmu sendiri. Pasangkan setiap pick otomatis dengan pick manual di stasiun dan fase yang sama (misalnya bila selisihnya di bawah 0,5 s), lalu hitung:</p>
+<ul>
+<li><strong>Presisi</strong>: berapa persen pick otomatis yang benar.</li>
+<li><strong>Recall</strong>: berapa persen pick manual yang berhasil ditemukan model.</li>
+<li><strong>Residual waktu</strong>: rata-rata dan simpangan baku selisih waktu otomatis − manual.</li>
+</ul>
+<div class="note note--tip"><strong>Data Z saja</strong><p>Banyak stasiun vulkanik hanya punya komponen vertikal. PhaseNet tetap bisa dipakai, tetapi model yang dilatih dengan tiga komponen biasanya menurun kinerjanya untuk pick S. Bandingkan beberapa bobot sebelum memilih.</p></div></section>
+    <section id="latih" aria-labelledby="latih-h"><h2 id="latih-h">Melatih ulang dengan data lokal</h2>
+<p>Bila model bawaan kurang cocok, pick manual dari wilayahmu bisa dipakai untuk <em>fine-tuning</em>: model bawaan dilatih sedikit lagi dengan data lokal. SeisBench menyediakan pembuat dataset (<code>seisbench.data.WaveformDataWriter</code>) dan pembangkit data latih (<code>seisbench.generate</code>) untuk keperluan ini.</p>
+</section>
+    <section id="latihan" aria-labelledby="latihan-h" class="exercise"><h2 id="latihan-h">Latihan</h2><ol>
+<li>Jalankan contoh di atas dengan bobot <code>"original"</code> dan <code>"stead"</code>. Bandingkan jumlah pick dan waktu puncaknya.</li>
+<li>Ubah ambang <code>P_threshold</code> dari 0,1 sampai 0,7. Apa yang terjadi pada jumlah pick?</li>
+<li>Ambil satu hari data stasiun dari arsip lab, jalankan PhaseNet, dan bandingkan dengan pick manual di <code>scolv</code>.</li>
+</ol></section>
+    <section id="rujukan" aria-labelledby="rujukan-h"><h2 id="rujukan-h">Rujukan</h2><ul><li><a href="https://seisbench.readthedocs.io/en/stable/" rel="noopener">Dokumentasi SeisBench</a></li><li><a href="https://seisbench.readthedocs.io/en/stable/pages/data/overview.html" rel="noopener">Dataset di SeisBench</a></li></ul></section>
+    <nav class="pager" aria-label="Modul lain"><a href="modul-7.html"><span>← Modul 7</span>Inversi waveform</a></nav>
+  </article>
+  <aside class="doc-side">
+    <nav class="toc" aria-label="Isi modul">
+      <p class="toc-t">Isi modul</p>
+      <ol><li><a href="#notebook">Coba di Colab</a></li><li><a href="#ide">Mengapa machine learning?</a></li><li><a href="#pasang">Pemasangan</a></li><li><a href="#picking">Picking otomatis dengan PhaseNet</a></li><li><a href="#banding">Membandingkan dengan picking manual</a></li><li><a href="#latih">Melatih ulang dengan data lokal</a></li><li><a href="#latihan">Latihan</a></li><li><a href="#rujukan">Rujukan</a></li></ol>
+      <p class="toc-t">Alat</p>
+      <ul class="mod-tools"><li>SeisBench</li><li>PhaseNet</li></ul>
+    </nav>
+  </aside>
+</main>
+<footer class="foot">
+  <div class="wrap foot-grid">
+    <div class="foot-logos">
+      <img src="../assets/img/logo-tdmrc.png" alt="TDMRC, Tsunami and Disaster Mitigation Research Center" width="204" height="60">
+      <span class="foot-rule" aria-hidden="true"></span>
+      <img src="../assets/img/logo-geohazard.png" alt="Laboratory of Earthquake Geohazard" width="226" height="54">
+    </div>
+    <p>Modul Seismologi TDMRC · Laboratorium Geohazard, TDMRC · Universitas Syiah Kuala, Banda Aceh. Materi terbuka: boleh dipakai belajar dan mengajar.</p>
+    <p class="foot-credit">Video: IRIS/EarthScope Consortium (CC BY 4.0). Data gempa: USGS. Batas lempeng: Bird (2003) PB2002, ODC-By. Peta dasar: Esri Ocean Basemap (GEBCO, NOAA, dan lainnya). Foto lapangan: Laboratorium Geohazard TDMRC.</p>
+  </div>
+</footer>
+<script>try { localStorage.setItem('tdmrc-modul-terakhir', '8'); } catch (e) {}</script>
+<script src="../assets/js/colab.js" defer></script>
+</body>
+</html>

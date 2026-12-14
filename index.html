@@ -1,0 +1,686 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Modul Seismologi TDMRC: belajar seismologi dari dasar</title>
+<meta name="description" content="Belajar seismologi dalam bahasa Indonesia, dari dasar sampai riset, dari Laboratorium Geohazard TDMRC, Universitas Syiah Kuala: dasar seismologi, terminal, Python, pemetaan, SeisComP, picking fase, inversi waveform, dan machine learning.">
+<meta property="og:title" content="Modul Seismologi TDMRC: belajar seismologi dari dasar">
+<meta property="og:description" content="Belajar seismologi dalam bahasa Indonesia, dari dasar sampai riset, dari Laboratorium Geohazard TDMRC, Universitas Syiah Kuala: dasar seismologi, terminal, Python, pemetaan, SeisComP, picking fase, inversi waveform, dan machine learning.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#FFCD2B">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..100,700..900&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/vendor/leaflet/leaflet.css">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+<a class="skip" href="#isi">Lewati ke isi</a>
+<header class="cover cover--photo">
+  <nav class="topnav wrap" aria-label="Utama">
+  <a class="brand" href="index.html"><span class="brand-mark">TDMRC</span> <span>Modul Seismologi <small>· USK</small></span></a>
+  <ul>
+    <li><a href="index.html#gelombang">Belajar</a></li>
+    <li><a href="index.html#peta">Peta gempa</a></li>
+    <li><a href="index.html#modul">Modul</a></li>
+    <li><a href="index.html#gabung">Bergabung</a></li>
+  </ul>
+</nav>
+  <div class="wrap cover-grid">
+    <div>
+      <h1 class="enter"><span>Modul</span> <span>Seismologi</span> <span>TDMRC</span></h1>
+      <p class="lede enter enter-2">Belajar tentang gempa bumi dari nol, dalam bahasa Indonesia, dari Laboratorium Geohazard TDMRC, Universitas Syiah Kuala. Tidak perlu latar belakang apa pun: mulai dari pertanyaan "gempa itu apa?", coba tiga laboratorium kecil, lalu lanjut ke <strong>sembilan modul</strong> kalau ingin belajar mengolah data gempa.</p>
+      <div class="cta enter enter-3">
+        <a class="btn btn-solid" href="#apa">Mulai dari sini <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5"/></svg></a>
+        <a class="btn btn-line" href="modul/modul-0.html">Langsung ke Modul 0</a>
+      </div>
+      <p class="resume enter enter-3" data-resume aria-live="polite"></p>
+    </div>
+    <div class="sheet-wrap enter enter-4">
+      <div class="tapes" aria-hidden="true">
+        <span class="tape tape--1">Fondasi</span>
+        <span class="tape tape--2">Data</span>
+        <span class="tape tape--3">Analisis</span>
+        <span class="tape tape--4">Lanjutan</span>
+      </div>
+    <figure class="sheet" aria-labelledby="sheet-cap">
+      <div class="sheet-head"><span><b>STA TDM1</b> · HHZ · 100 Hz</span><span>contoh sintetis</span></div>
+      <div class="seismo" data-seismo><canvas role="img" aria-label="Seismogram sintetis bergerak: gelombang P lalu gelombang S tiba dan ditandai."></canvas></div>
+      <ol class="seismo-log" data-seismo-log aria-label="Catatan picking"></ol>
+      <div class="sheet-foot">
+        <span class="sheet-note" id="sheet-cap">Tugasmu kelak: tandai P, lalu S.</span>
+        <button class="pause" type="button" data-seismo-pause aria-pressed="false">
+          <svg data-icon-pause viewBox="0 0 14 14" aria-hidden="true"><rect x="3" y="2" width="3" height="10" rx="1" fill="currentColor"/><rect x="8" y="2" width="3" height="10" rx="1" fill="currentColor"/></svg>
+          <svg data-icon-play viewBox="0 0 14 14" aria-hidden="true" style="display:none"><path d="M3.5 2l8 5-8 5z" fill="currentColor"/></svg>
+          <span data-label>Jeda rekaman</span>
+        </button>
+      </div>
+    </figure>
+    </div>
+  </div>
+</header>
+
+<main id="isi">
+<section class="fstrip" aria-labelledby="fstrip-h" data-fstrip>
+  <div class="wrap fstrip-head">
+    <h2 id="fstrip-h">Dari lapangan</h2>
+    <p>Tim Laboratorium Geohazard TDMRC bersama supervisor, Prof. Dr. Muksin (Kepala TDMRC, Universitas Syiah Kuala): memasang sensor, merekam dan mengolah data, serta meninjau dampak bencana. <a href="#lapangan">Cerita lengkapnya</a></p>
+    <button class="pause pause--dark" type="button" data-fstrip-pause aria-pressed="false">
+      <svg data-icon-pause viewBox="0 0 14 14" aria-hidden="true"><rect x="3" y="2" width="3" height="10" rx="1" fill="currentColor"/><rect x="8" y="2" width="3" height="10" rx="1" fill="currentColor"/></svg>
+      <svg data-icon-play viewBox="0 0 14 14" aria-hidden="true" style="display:none"><path d="M3.5 2l8 5-8 5z" fill="currentColor"/></svg>
+      <span data-label>Jeda foto</span>
+    </button>
+  </div>
+  <div class="fstrip-view">
+    <ul class="fstrip-track" data-fstrip-track><li><figure><img src="assets/img/lapangan/strip/tim-berangkat-kajian.jpg" alt="Tim berfoto bersama membentangkan spanduk kegiatan kajian aktivitas Gunung Burni Telong dan sinkhole Aceh Tengah." width="853" height="640" decoding="async"><figcaption>Berangkat mengkaji Burni Telong</figcaption></figure></li><li><figure><img src="assets/img/lapangan/strip/pasang-kotak-perekam.jpg" alt="Tiga anggota tim memasang kotak perekam di atas rangka besi di lapangan." width="480" height="640" decoding="async"><figcaption>Memasang kotak perekam stasiun</figcaption></figure></li><li><figure><img src="assets/img/lapangan/strip/pasang-sensor.jpg" alt="Tangan memegang perekam genggam kuning di samping lubang tempat sensor seismik ditanam." width="360" height="640" decoding="async"><figcaption>Menanam sensor, memeriksa sinyal</figcaption></figure></li><li><figure><img src="assets/img/lapangan/strip/kabut-jalan-lokasi.jpg" alt="Mobil tim berhenti di jalan berkabut tebal di tengah hutan." width="360" height="640" decoding="async"><figcaption>Menembus kabut menuju lokasi</figcaption></figure></li><li><figure><img src="assets/img/lapangan/strip/stasiun-surya.jpg" alt="Anggota tim berhelm dan berompi hijau di samping stasiun seismik bertenaga panel surya." width="360" height="640" decoding="async"><figcaption>Merawat stasiun bertenaga surya</figcaption></figure></li><li><figure><img src="assets/img/lapangan/strip/tanam-sensor-lereng.jpg" alt="Anggota tim dan warga berjongkok di lereng berumput saat memasang sensor." width="480" height="640" decoding="async"><figcaption>Memasang sensor di lereng bukit</figcaption></figure></li><li><figure><img src="assets/img/lapangan/strip/siapkan-alat-bagasi.jpg" alt="Anggota tim, dilihat dari belakang, menyiapkan aki dan peralatan di bagasi mobil." width="480" height="640" decoding="async" loading="lazy"><figcaption>Menyiapkan aki dan peralatan</figcaption></figure></li><li><figure><img src="assets/img/lapangan/strip/cek-sensor-kebun.jpg" alt="Anggota tim berhelm memeriksa kotak perekam di tengah kebun kopi." width="480" height="640" decoding="async" loading="lazy"><figcaption>Memeriksa perekam di kebun kopi</figcaption></figure></li><li><figure><img src="assets/img/lapangan/strip/istirahat-perjalanan.jpg" alt="Tiga anggota tim berswafoto di belakang mobil yang bagasinya terbuka, di jalan berkabut." width="851" height="640" decoding="async" loading="lazy"><figcaption>Rehat sejenak di perjalanan</figcaption></figure></li><li><figure><img src="assets/img/lapangan/strip/endapan-longsor-lembah.jpg" alt="Lembah sungai penuh endapan batu dan bekas longsoran; sebuah truk melintas di jalan." width="480" height="640" decoding="async" loading="lazy"><figcaption>Meninjau endapan longsor</figcaption></figure></li><li><figure><img src="assets/img/lapangan/strip/angkat-kotak-perekam.jpg" alt="Dua anggota tim mengangkat kotak perekam hitam ke rangka stasiun." width="480" height="640" decoding="async" loading="lazy"><figcaption>Mengangkat kotak perekam</figcaption></figure></li><li><figure><img src="assets/img/lapangan/strip/rekam-lapangan.jpg" alt="Seorang peneliti, dilihat dari belakang, merekam data dengan laptop di lapangan rumput; sensor dinaungi payung." width="480" height="640" decoding="async" loading="lazy"><figcaption>Merekam data dengan laptop</figcaption></figure></li><li><figure><img src="assets/img/lapangan/strip/pantau-data-lab.jpg" alt="Empat anggota tim duduk di ruang kerja dengan beberapa layar komputer." width="482" height="640" decoding="async" loading="lazy"><figcaption>Memantau data di ruang lab</figcaption></figure></li><li><figure><img src="assets/img/lapangan/strip/layar-perekam-data.jpg" alt="Layar alat ukur genggam berbingkai kuning menampilkan grafik batang sinyal." width="480" height="640" decoding="async" loading="lazy"><figcaption>Memeriksa layar alat ukur</figcaption></figure></li><li><figure><img src="assets/img/lapangan/strip/catat-data-kebun.jpg" alt="Anggota tim berhelm putih dan rompi hijau mencatat data di kebun kopi." width="480" height="640" decoding="async" loading="lazy"><figcaption>Mencatat data di kebun kopi</figcaption></figure></li><li><figure><img src="assets/img/lapangan/strip/olah-data-bersama.jpg" alt="Anggota tim duduk mengelilingi meja panjang dengan laptop di ruang lab." width="853" height="640" decoding="async" loading="lazy"><figcaption>Mengolah data bersama</figcaption></figure></li><li><figure><img src="assets/img/lapangan/strip/jalan-amblas.jpg" alt="Badan jalan yang amblas dan retak di kaki lereng berhutan." width="480" height="640" decoding="async" loading="lazy"><figcaption>Mencatat jalan yang amblas</figcaption></figure></li><li><figure><img src="assets/img/lapangan/strip/diskusi-olah-data.jpg" alt="Anggota tim bekerja dengan laptop di meja panjang sementara satu orang menulis di papan tulis." width="480" height="640" decoding="async" loading="lazy"><figcaption>Berdiskusi di papan tulis</figcaption></figure></li><li><figure><img src="assets/img/lapangan/strip/persiapan-alat.jpg" alt="Puluhan tas kuning berisi sensor seismik disusun di lantai." width="480" height="640" decoding="async" loading="lazy"><figcaption>Menyiapkan puluhan sensor</figcaption></figure></li><li><figure><img src="assets/img/lapangan/strip/pelatihan-lmi-sir.jpg" alt="Tim berfoto di depan layar bertuliskan 5th LMI-SIR Annual Meeting, International Training." width="853" height="640" decoding="async" loading="lazy"><figcaption>Ikut pelatihan internasional</figcaption></figure></li><li><figure><img src="assets/img/lapangan/strip/tim-di-lab.jpg" alt="Anggota tim berdiri berjajar di ruang kerja lab." width="480" height="640" decoding="async" loading="lazy"><figcaption>Bersama tim di lab</figcaption></figure></li><li><figure><img src="assets/img/lapangan/strip/bersama-rekan-peneliti.jpg" alt="Tim berfoto malam hari bersama rekan peneliti di sebuah lokasi kegiatan." width="853" height="640" decoding="async" loading="lazy"><figcaption>Bersama rekan peneliti</figcaption></figure></li><li aria-hidden="true" class="dup"><figure><img src="assets/img/lapangan/strip/tim-berangkat-kajian.jpg" alt="" width="853" height="640" decoding="async" loading="lazy"><figcaption>Berangkat mengkaji Burni Telong</figcaption></figure></li><li aria-hidden="true" class="dup"><figure><img src="assets/img/lapangan/strip/pasang-kotak-perekam.jpg" alt="" width="480" height="640" decoding="async" loading="lazy"><figcaption>Memasang kotak perekam stasiun</figcaption></figure></li><li aria-hidden="true" class="dup"><figure><img src="assets/img/lapangan/strip/pasang-sensor.jpg" alt="" width="360" height="640" decoding="async" loading="lazy"><figcaption>Menanam sensor, memeriksa sinyal</figcaption></figure></li><li aria-hidden="true" class="dup"><figure><img src="assets/img/lapangan/strip/kabut-jalan-lokasi.jpg" alt="" width="360" height="640" decoding="async" loading="lazy"><figcaption>Menembus kabut menuju lokasi</figcaption></figure></li><li aria-hidden="true" class="dup"><figure><img src="assets/img/lapangan/strip/stasiun-surya.jpg" alt="" width="360" height="640" decoding="async" loading="lazy"><figcaption>Merawat stasiun bertenaga surya</figcaption></figure></li><li aria-hidden="true" class="dup"><figure><img src="assets/img/lapangan/strip/tanam-sensor-lereng.jpg" alt="" width="480" height="640" decoding="async" loading="lazy"><figcaption>Memasang sensor di lereng bukit</figcaption></figure></li><li aria-hidden="true" class="dup"><figure><img src="assets/img/lapangan/strip/siapkan-alat-bagasi.jpg" alt="" width="480" height="640" decoding="async" loading="lazy"><figcaption>Menyiapkan aki dan peralatan</figcaption></figure></li><li aria-hidden="true" class="dup"><figure><img src="assets/img/lapangan/strip/cek-sensor-kebun.jpg" alt="" width="480" height="640" decoding="async" loading="lazy"><figcaption>Memeriksa perekam di kebun kopi</figcaption></figure></li><li aria-hidden="true" class="dup"><figure><img src="assets/img/lapangan/strip/istirahat-perjalanan.jpg" alt="" width="851" height="640" decoding="async" loading="lazy"><figcaption>Rehat sejenak di perjalanan</figcaption></figure></li><li aria-hidden="true" class="dup"><figure><img src="assets/img/lapangan/strip/endapan-longsor-lembah.jpg" alt="" width="480" height="640" decoding="async" loading="lazy"><figcaption>Meninjau endapan longsor</figcaption></figure></li><li aria-hidden="true" class="dup"><figure><img src="assets/img/lapangan/strip/angkat-kotak-perekam.jpg" alt="" width="480" height="640" decoding="async" loading="lazy"><figcaption>Mengangkat kotak perekam</figcaption></figure></li><li aria-hidden="true" class="dup"><figure><img src="assets/img/lapangan/strip/rekam-lapangan.jpg" alt="" width="480" height="640" decoding="async" loading="lazy"><figcaption>Merekam data dengan laptop</figcaption></figure></li><li aria-hidden="true" class="dup"><figure><img src="assets/img/lapangan/strip/pantau-data-lab.jpg" alt="" width="482" height="640" decoding="async" loading="lazy"><figcaption>Memantau data di ruang lab</figcaption></figure></li><li aria-hidden="true" class="dup"><figure><img src="assets/img/lapangan/strip/layar-perekam-data.jpg" alt="" width="480" height="640" decoding="async" loading="lazy"><figcaption>Memeriksa layar alat ukur</figcaption></figure></li><li aria-hidden="true" class="dup"><figure><img src="assets/img/lapangan/strip/catat-data-kebun.jpg" alt="" width="480" height="640" decoding="async" loading="lazy"><figcaption>Mencatat data di kebun kopi</figcaption></figure></li><li aria-hidden="true" class="dup"><figure><img src="assets/img/lapangan/strip/olah-data-bersama.jpg" alt="" width="853" height="640" decoding="async" loading="lazy"><figcaption>Mengolah data bersama</figcaption></figure></li><li aria-hidden="true" class="dup"><figure><img src="assets/img/lapangan/strip/jalan-amblas.jpg" alt="" width="480" height="640" decoding="async" loading="lazy"><figcaption>Mencatat jalan yang amblas</figcaption></figure></li><li aria-hidden="true" class="dup"><figure><img src="assets/img/lapangan/strip/diskusi-olah-data.jpg" alt="" width="480" height="640" decoding="async" loading="lazy"><figcaption>Berdiskusi di papan tulis</figcaption></figure></li><li aria-hidden="true" class="dup"><figure><img src="assets/img/lapangan/strip/persiapan-alat.jpg" alt="" width="480" height="640" decoding="async" loading="lazy"><figcaption>Menyiapkan puluhan sensor</figcaption></figure></li><li aria-hidden="true" class="dup"><figure><img src="assets/img/lapangan/strip/pelatihan-lmi-sir.jpg" alt="" width="853" height="640" decoding="async" loading="lazy"><figcaption>Ikut pelatihan internasional</figcaption></figure></li><li aria-hidden="true" class="dup"><figure><img src="assets/img/lapangan/strip/tim-di-lab.jpg" alt="" width="480" height="640" decoding="async" loading="lazy"><figcaption>Bersama tim di lab</figcaption></figure></li><li aria-hidden="true" class="dup"><figure><img src="assets/img/lapangan/strip/bersama-rekan-peneliti.jpg" alt="" width="853" height="640" decoding="async" loading="lazy"><figcaption>Bersama rekan peneliti</figcaption></figure></li></ul>
+  </div>
+</section>
+
+<section class="section section--sheet" id="apa" aria-labelledby="apa-h">
+  <div class="wrap">
+    <nav class="route" aria-labelledby="route-h">
+      <h2 class="route-h" id="route-h">Mulai dari sini</h2>
+      <p>Belum pernah belajar tentang gempa? Tidak masalah. Ikuti urutan ini; tiap langkah hanya beberapa menit.</p>
+      <ol><li><a href="#apa"><b>1</b><span>Gempa itu apa?<small>baca 3 menit</small></span></a></li><li><a href="#gelombang"><b>2</b><span>Picu gempa sendiri<small>lab gelombang</small></span></a></li><li><a href="#seismometer"><b>3</b><span>Guncang seismometer<small>lab alat</small></span></a></li><li><a href="#lokasi"><b>4</b><span>Temukan episenter<small>permainan</small></span></a></li><li><a href="#peta"><b>5</b><span>Lihat peta gempa Indonesia<small>peta</small></span></a></li><li><a href="#modul"><b>6</b><span>Belajar mengolah data<small>modul, untuk yang ingin lanjut</small></span></a></li></ol>
+    </nav>
+    <div class="section-head">
+      <h2 id="apa-h">Gempa itu apa?</h2>
+      <p>Empat hal dasar yang perlu diketahui sebelum mencoba laboratorium di bawah. Kata bergaris titik-titik bisa disentuh atau diarahkan untuk melihat artinya.</p>
+    </div>
+    <div class="basics">
+      <article>
+        <svg viewBox="0 0 260 160" class="dgm" role="img" aria-label="Dua blok batuan saling menekan di sepanjang retakan. Saat retakan lepas, getaran menyebar dari titik gempa.">
+  <rect x="10" y="40" width="120" height="100" class="d-rock"/>
+  <rect x="130" y="40" width="120" height="100" class="d-rock d-rock2"/>
+  <path d="M130 40 L124 70 L134 98 L127 140" class="d-crack"/>
+  <path d="M40 90 h52 m-10 -8 l10 8 -10 8" class="d-arrow"/>
+  <path d="M220 104 h-52 m10 -8 l-10 8 10 8" class="d-arrow"/>
+  <circle cx="131" cy="86" r="18" class="d-ring"/><circle cx="131" cy="86" r="32" class="d-ring d-ring2"/>
+  <path d="M131 76l2.9 6 6.6.9-4.8 4.6 1.2 6.5-5.9-3.1-5.9 3.1 1.2-6.5-4.8-4.6 6.6-.9z" class="d-star"/>
+  <text x="70" y="30" class="d-t" text-anchor="middle">lempeng</text>
+  <text x="190" y="30" class="d-t" text-anchor="middle">lempeng</text>
+  <text x="131" y="156" class="d-t" text-anchor="middle">sesar</text>
+</svg>
+        <h3>Kenapa gempa terjadi</h3>
+        <p>Kulit bumi terpecah menjadi <button type="button" class="term" data-term="lempeng">lempeng-lempeng</button> raksasa yang terus bergeser pelan. Di batas lempeng dan di <button type="button" class="term" data-term="sesar">sesar</button>, batuan saling menekan dan tersangkut selama puluhan sampai ratusan tahun. Saat tekanannya melebihi kekuatan batuan, batuan tiba-tiba bergeser. Energinya menyebar sebagai getaran: itulah gempa.</p>
+      </article>
+      <article>
+        <svg viewBox="0 0 300 170" class="dgm" role="img" aria-label="Penampang sederhana: lempeng dasar Samudra Hindia menyusup ke bawah Aceh di palung. Gempa terjadi di pertemuan kedua lempeng dan di sesar di daratan.">
+  <rect x="0" y="40" width="150" height="26" class="d-sea"/>
+  <path d="M0 66 L120 66 L150 74 L300 150 L300 170 L0 170 Z" class="d-plate"/>
+  <path d="M120 66 L150 74 L150 40 L180 30 L215 18 L240 26 L300 22 L300 150 Z" class="d-land"/>
+  <path d="M132 69 l9 9 9 -7" class="d-trench"/>
+  <path d="M30 118 h56 m-10 -8 l10 8 -10 8" class="d-arrow d-arrow-l"/>
+  <path d="M176 92l2.9 6 6.6.9-4.8 4.6 1.2 6.5-5.9-3.1-5.9 3.1 1.2-6.5-4.8-4.6 6.6-.9z" class="d-star"/>
+  <path d="M232 26 L238 64" class="d-crack"/>
+  <path d="M236 34l2.4 5 5.4.8-3.9 3.8 1 5.3-4.9-2.5-4.9 2.5 1-5.3-3.9-3.8 5.4-.8z" class="d-star"/>
+  <text x="58" y="56" class="d-t d-t-w" text-anchor="middle">laut</text>
+  <text x="252" y="14" class="d-t" text-anchor="middle">Aceh</text>
+  <text x="141" y="96" class="d-t d-halo" text-anchor="middle">palung</text>
+  <text x="60" y="146" class="d-t d-t-w" text-anchor="middle">lempeng samudra</text>
+  <text x="250" y="86" class="d-t" text-anchor="middle">sesar darat</text>
+</svg>
+        <h3>Kenapa Aceh rawan</h3>
+        <p>Di lepas pantai barat Aceh, lempeng dasar Samudra Hindia menyusup ke bawah Pulau Sumatra (<button type="button" class="term" data-term="subduksi">subduksi</button>). Di sinilah gempa terbesar terjadi, seperti gempa 26 Desember 2004 yang memicu <button type="button" class="term" data-term="tsunami">tsunami</button>. Di darat, Sesar Sumatra membelah pegunungan Bukit Barisan dan memicu gempa dangkal yang dekat dengan permukiman.</p>
+      </article>
+      <article>
+        <svg viewBox="0 0 260 160" class="dgm" role="img" aria-label="Seismometer sederhana: beban tergantung pada pegas di dalam rangka, dengan pena yang menggambar garis bergelombang di kertas.">
+  <rect x="0" y="138" width="260" height="22" class="d-ground"/>
+  <path d="M30 138 V22 H120 V138" class="d-frame"/>
+  <path d="M75 22 l0 8 l10 5 l-20 8 l20 8 l-20 8 l20 8 l-10 5 l0 8" class="d-spring"/>
+  <rect x="55" y="80" width="40" height="28" rx="5" class="d-mass"/>
+  <text x="75" y="99" class="d-t" text-anchor="middle">beban</text>
+  <path d="M95 94 H150" class="d-pen"/>
+  <rect x="150" y="56" width="100" height="76" rx="4" class="d-paper"/>
+  <path d="M154 94 h20 l4 -4 4 8 4 -10 4 14 4 -18 4 20 4 -14 4 8 4 -4 h24" class="d-wave"/>
+  <text x="200" y="50" class="d-t" text-anchor="middle">seismogram</text>
+</svg>
+        <h3>Bagaimana gempa dicatat</h3>
+        <p><button type="button" class="term" data-term="seismometer">Seismometer</button> adalah beban yang digantung pada pegas di dalam rangka. Saat tanah bergoyang, rangka ikut bergoyang, tetapi beban cenderung diam. Selisih gerak keduanya digambar menjadi <button type="button" class="term" data-term="seismogram">seismogram</button>. Banyak seismometer dipasang di <button type="button" class="term" data-term="stasiun">stasiun</button> di seluruh Aceh dan Indonesia.</p>
+      </article>
+      <article>
+        <svg viewBox="0 0 300 170" class="dgm" role="img" aria-label="Satu gempa dengan satu magnitudo di pusat lingkaran. Rumah dekat pusat gempa merasakan guncangan kuat, rumah jauh merasakan guncangan lemah.">
+  <circle cx="62" cy="100" r="30" class="d-ring"/><circle cx="62" cy="100" r="60" class="d-ring d-ring2"/><circle cx="62" cy="100" r="90" class="d-ring d-ring3"/>
+  <path d="M62 86l4.1 8.4 9.3 1.3-6.7 6.6 1.6 9.2-8.3-4.4-8.3 4.4 1.6-9.2-6.7-6.6 9.3-1.3z" class="d-star"/>
+  <text x="62" y="134" class="d-t d-halo" text-anchor="middle">M 6,5</text>
+  <g class="d-house" transform="translate(100 80)"><path d="M0 14 L12 2 L24 14 V30 H0 Z"/></g>
+  <g class="d-house" transform="translate(168 80)"><path d="M0 14 L12 2 L24 14 V30 H0 Z"/></g>
+  <g class="d-house" transform="translate(238 80)"><path d="M0 14 L12 2 L24 14 V30 H0 Z"/></g>
+  <text x="112" y="128" class="d-t d-halo" text-anchor="middle">kuat</text>
+  <text x="180" y="128" class="d-t d-halo" text-anchor="middle">sedang</text>
+  <text x="250" y="128" class="d-t d-halo" text-anchor="middle">lemah</text>
+  <text x="200" y="40" class="d-t d-halo" text-anchor="middle">intensitas di tiap tempat</text>
+  <text x="62" y="166" class="d-t d-halo" text-anchor="middle">magnitudo: satu angka</text>
+</svg>
+        <h3>Magnitudo dan intensitas</h3>
+        <p><button type="button" class="term" data-term="magnitudo">Magnitudo</button> adalah besarnya gempa di sumbernya: satu gempa, satu angka. <button type="button" class="term" data-term="intensitas">Intensitas</button> adalah seberapa kuat guncangan terasa di tempatmu: satu gempa punya banyak nilai, kuat di dekat sumber dan melemah di tempat jauh. Mirip lampu: dayanya satu angka, terangnya tergantung seberapa jauh kamu berdiri.</p>
+      </article>
+    </div>
+    <a class="next-step" href="#gelombang">Langkah berikutnya: picu gempa sendiri <span aria-hidden="true">→</span></a>
+  </div>
+</section>
+
+<section class="section" id="gelombang" aria-labelledby="gelombang-h">
+  <div class="wrap">
+    <div class="section-head">
+      <h2 id="gelombang-h">Picu gempa, lihat gelombang P dan S merambat</h2>
+      <p>Saat gempa terjadi, getarannya merambat menembus batuan sebagai <button type="button" class="term" data-term="gelombang-seismik">gelombang</button>. Dua jenis selalu datang paling dulu: <button type="button" class="term" data-term="gelombang-p">gelombang P</button> dan <button type="button" class="term" data-term="gelombang-s">gelombang S</button>. Di sini kamu bisa memicu gempa sendiri dan melihat keduanya sampai di sebuah <button type="button" class="term" data-term="stasiun">stasiun pencatat</button>.</p>
+    </div>
+    <ol class="try" aria-label="Cara mencoba"><li>Tekan <strong>Picu gempa</strong>. Titik-titik adalah butir batuan; perhatikan goyangannya menjalar dari bintang (pusat gempa) ke segitiga (stasiun).</li><li>Garis di bawahnya adalah <button type="button" class="term" data-term="seismogram">seismogram</button>, catatan getaran di stasiun. P datang duluan, S menyusul.</li><li>Geser <strong>jarak stasiun</strong>, lalu picu lagi: makin jauh stasiun, makin lama jeda dari P ke S.</li></ol>
+    <div class="lab-sheet wlab" data-wlab>
+      <div class="lab-head">
+        <form class="seg" data-wlab-type aria-label="Gelombang yang ditampilkan">
+          <label><input type="radio" name="wtype" value="ps" checked><span>P dan S</span></label>
+          <label><input type="radio" name="wtype" value="p"><span>Hanya P</span></label>
+          <label><input type="radio" name="wtype" value="s"><span>Hanya S</span></label>
+        </form>
+        <div class="lab-btns">
+          <button class="btn btn-solid btn-sm" type="button" data-wlab-go>Picu gempa</button>
+          <button class="pause" type="button" data-wlab-pause aria-pressed="false">
+          <svg data-icon-pause viewBox="0 0 14 14" aria-hidden="true"><rect x="3" y="2" width="3" height="10" rx="1" fill="currentColor"/><rect x="8" y="2" width="3" height="10" rx="1" fill="currentColor"/></svg>
+          <svg data-icon-play viewBox="0 0 14 14" aria-hidden="true" style="display:none"><path d="M3.5 2l8 5-8 5z" fill="currentColor"/></svg>
+          <span data-label>Jeda</span>
+          </button>
+        </div>
+      </div>
+      <div class="wlab-grid">
+        <div class="wlab-stage">
+          <canvas class="wlab-medium" data-wlab-medium role="img" aria-label="Penampang batuan dari pusat gempa ke stasiun. Titik-titik adalah partikel batuan yang bergoyang saat gelombang lewat."></canvas>
+          <canvas class="wlab-seis" data-wlab-seis role="img" aria-label="Seismogram yang direkam stasiun, tergambar seiring waktu."></canvas>
+          <label class="scrub"><span>Waktu</span><input type="range" min="0" max="110" step="0.1" value="0" data-wlab-time aria-label="Waktu sejak gempa, detik"><output data-wlab-clock>0,0 s</output></label>
+        </div>
+        <div class="wlab-ctrl">
+          <label class="knob"><span>Jarak stasiun <output data-wlab-dout>120 km</output></span><input type="range" min="20" max="300" step="5" value="120" data-wlab-d></label>
+          <label class="knob"><span>Kecepatan gelombang P <output data-wlab-vout>6,0 km/s</output></span><input type="range" min="4" max="8" step="0.1" value="6" data-wlab-v></label>
+          <p class="knob-note">Kecepatan S ikut berubah, kira-kira kecepatan P dibagi 1,73. Batuan keras merambatkan getaran lebih cepat daripada tanah lunak.</p>
+          <dl class="readout" data-wlab-read aria-live="polite">
+            <div><dt>P tiba</dt><dd data-r="tp">–</dd></div>
+            <div><dt>S tiba</dt><dd data-r="ts">–</dd></div>
+            <div><dt>Selisih S−P</dt><dd data-r="sp">–</dd></div>
+          </dl>
+          <p class="lab-say" data-wlab-say>Makin jauh stasiun, makin panjang jeda antara P dan S. Jeda inilah yang dipakai untuk menghitung jarak gempa.</p>
+        </div>
+      </div>
+    </div>
+    <div class="facts facts--row">
+      <article>
+        <h3>P mendorong, S menggeser</h3>
+        <p>Gelombang P menekan dan meregangkan batuan searah rambatan. Gelombang S menggeser batuan tegak lurus arah rambatan, lebih lambat, dan tidak bisa melewati cairan.</p>
+      </article>
+      <article>
+        <h3>Tiga arah getaran</h3>
+        <p>Seismometer biasanya mencatat tiga arah sekaligus: naik-turun, utara-selatan, dan timur-barat. Gelombang P paling jelas di arah naik-turun, gelombang S di arah mendatar.</p>
+      </article>
+      <article>
+        <h3>Jeda P ke S berarti jarak</h3>
+        <p>Karena P lebih cepat, S makin tertinggal untuk gempa yang makin jauh. Setiap satu detik jeda kira-kira berarti 8 km jarak. Ini yang kamu pakai di tantangan di bawah.</p>
+      </article>
+    </div>
+  </div>
+  <div class="wrap"><a class="next-step" href="#seismometer">Langkah berikutnya: guncang seismometer <span aria-hidden="true">→</span></a></div>
+</section>
+
+<section class="section section--sheet" id="seismometer" aria-labelledby="seismometer-h">
+  <div class="wrap">
+    <div class="section-head">
+      <h2 id="seismometer-h">Seismometer: guncang tanahnya sendiri</h2>
+      <p><button type="button" class="term" data-term="seismometer">Seismometer</button> pada dasarnya beban yang digantung pada pegas di dalam rangka. Saat tanah bergoyang, rangka ikut bergoyang, tetapi bebannya cenderung diam. Selisih gerak itulah yang dicatat.</p>
+    </div>
+    <ol class="try" aria-label="Cara mencoba"><li><strong>Seret gambar alat</strong> ke atas dan ke bawah (di ponsel: geser dengan jari), seolah tanah berguncang. Atau tekan salah satu tombol guncangan.</li><li>Bandingkan dua garis di grafik: oranye adalah gerak tanah sebenarnya, hitam adalah yang dicatat alat.</li><li>Ubah pegas dan <button type="button" class="term" data-term="redaman">peredam</button>, lalu guncang lagi. Kapan catatan alat paling mirip gerak tanah?</li></ol>
+    <div class="lab-sheet slab" data-slab>
+      <div class="lab-head">
+        <div class="lab-btns" role="group" aria-label="Contoh guncangan">
+          <button class="btn btn-line btn-sm" type="button" data-shake="truk">Truk lewat</button>
+          <button class="btn btn-line btn-sm" type="button" data-shake="dekat">Gempa dekat</button>
+          <button class="btn btn-line btn-sm" type="button" data-shake="jauh">Gempa jauh</button>
+        </div>
+        <p class="slab-legend"><span class="lg"><i class="lg-ground"></i>gerak tanah sebenarnya</span><span class="lg"><i class="lg-rec"></i>rekaman seismometer</span></p>
+      </div>
+      <canvas class="slab-cv" data-slab-cv tabindex="0" role="img" aria-label="Simulasi seismometer massa-pegas. Seret ke atas atau ke bawah, atau tekan tombol panah atas dan bawah, untuk mengguncang tanah. Di kanan, grafik menggambar gerak tanah dan rekaman alat."></canvas>
+      <div class="slab-ctrl">
+        <label class="knob"><span>Pegas <output data-slab-tout>periode 1,0 s</output></span><input type="range" min="0.15" max="2.5" step="0.05" value="1" data-slab-t aria-label="Periode alami pegas, detik"><span class="knob-ends"><span>kaku</span><span>lunak</span></span></label>
+        <label class="knob"><span>Peredam <output data-slab-zout>0,7</output></span><input type="range" min="0.05" max="1.5" step="0.05" value="0.7" data-slab-z aria-label="Redaman"><span class="knob-ends"><span>bebas berayun</span><span>sangat diredam</span></span></label>
+        <p class="lab-say" data-slab-say>Periode adalah lama satu kali ayunan beban. Coba "Gempa jauh" dengan pegas kaku, lalu dengan pegas lunak. Catatan mana yang lebih mirip gerak tanah?</p>
+      </div>
+    </div>
+  </div>
+  <div class="wrap"><a class="next-step" href="#lokasi">Langkah berikutnya: temukan lokasi gempa <span aria-hidden="true">→</span></a></div>
+</section>
+
+<section class="section" id="lokasi" aria-labelledby="lokasi-h">
+  <div class="wrap">
+    <div class="section-head">
+      <h2 id="lokasi-h">Tantangan: temukan lokasi gempanya</h2>
+      <p>Para ahli menentukan lokasi gempa dengan membandingkan catatan dari beberapa <button type="button" class="term" data-term="stasiun">stasiun</button>. Sekarang giliranmu: lima soal acak, skor maksimal 100 per soal. Tidak perlu menghitung sendiri; situs ini membantu.</p>
+    </div>
+    <ol class="try" aria-label="Cara mencoba"><li>Di tiap <button type="button" class="term" data-term="seismogram">seismogram</button>, klik saat goyangan kecil pertama mulai (<button type="button" class="term" data-term="gelombang-p">P</button>), lalu saat goyangan besar mulai (<button type="button" class="term" data-term="gelombang-s">S</button>). Situs menghitung jaraknya: tiap 1 detik <button type="button" class="term" data-term="s-p">jeda S−P</button> ≈ 8,4 km.</li><li>Tarik lingkaran dari tiap segitiga stasiun sebesar jarak itu: seret di peta, atau pakai penggeser. Gempa ada di suatu tempat di garis lingkaran.</li><li>Klik titik tempat ketiga lingkaran bertemu. Itulah tebakan <button type="button" class="term" data-term="episenter">episenter</button> kamu. Lalu tekan <strong>Periksa jawaban</strong>.</li></ol>
+    <div class="lab-sheet game" data-game>
+      <div class="game-top">
+        <ol class="steps" aria-label="Langkah">
+          <li data-step="1"><b>1</b> Tandai P dan S</li>
+          <li data-step="2"><b>2</b> Tarik lingkaran</li>
+          <li data-step="3"><b>3</b> Tebak episenter</li>
+        </ol>
+        <p class="game-score" aria-live="polite"><span data-game-round>Soal 1 dari 5</span> · Skor <b data-game-total>0</b></p>
+      </div>
+      <div class="game-grid">
+        <div class="game-map">
+          <svg class="loc-map" data-game-map viewBox="0 0 600 400" tabindex="0" role="application" aria-label="Peta latihan 300 kali 200 kilometer dengan tiga stasiun. Seret dari stasiun untuk menarik lingkaran jarak. Klik tempat lain untuk menebak episenter, atau gunakan tombol panah.">
+            <defs><pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" class="loc-grid"/></pattern></defs>
+            <rect width="600" height="400" fill="url(#grid)"/>
+            <g class="loc-scale"><path d="M20 380h100M20 375v10M120 375v10"/><text x="20" y="370">50 km</text></g>
+            <g data-game-layer></g>
+          </svg>
+          <p class="map-hint">Seret dari segitiga stasiun untuk menarik lingkaran. Klik tempat lain untuk menandai tebakan ×.</p>
+          <div class="game-actions">
+            <button class="btn btn-solid btn-sm" type="button" data-game-check disabled>Periksa jawaban</button>
+            <button class="btn btn-line btn-sm" type="button" data-game-next hidden>Soal berikutnya</button>
+          </div>
+          <div class="feedback" data-game-say aria-live="polite"><p>Mulai dari seismogram Stasiun A: klik saat gelombang P mulai, lalu klik saat gelombang S mulai.</p></div>
+        </div>
+        <div class="game-side">
+          <ol class="pick-list" data-game-traces aria-label="Seismogram tiap stasiun"></ol>
+        </div>
+      </div>
+    </div>
+    <p class="teach"><strong>Untuk pengajar:</strong> waktu di seismogram dihitung dari saat gempa terjadi, dan kecepatan batuan dianggap seragam (V<sub>P</sub> 6 km/s, V<sub>S</sub> 3,5 km/s). Mintalah peserta menjelaskan kenapa tiga stasiun diperlukan, dan apa yang terjadi jika bacaan S−P meleset satu detik. Modul 6 membahas cara yang dipakai sungguhan.</p>
+  </div>
+  <div class="wrap"><a class="next-step" href="#peta">Langkah berikutnya: lihat peta gempa Indonesia <span aria-hidden="true">→</span></a></div>
+</section>
+
+<section class="section section--sheet" id="peta" aria-labelledby="peta-h">
+  <div class="wrap">
+    <div class="section-head">
+      <h2 id="peta-h">Peta gempa Indonesia selama lima puluh tahun</h2>
+      <p>Setiap titik adalah satu gempa ber<button type="button" class="term" data-term="magnitudo">magnitudo</button> 5 atau lebih sejak 1976, dari <button type="button" class="term" data-term="katalog">katalog gempa</button> <button type="button" class="term" data-term="usgs">USGS</button>. Titik besar berarti gempa besar; makin gelap warnanya, makin <button type="button" class="term" data-term="kedalaman">dalam</button> gempanya. Perhatikan bagaimana titik-titik berbaris mengikuti batas <button type="button" class="term" data-term="lempeng">lempeng</button>.</p>
+    </div>
+    <ol class="try" aria-label="Cara mencoba"><li>Pilih <strong>Sumatra</strong> untuk melihat Aceh lebih dekat. Peta bisa digeser, dan diperbesar dengan tombol +.</li><li>Matikan gempa dangkal dan menengah. Gempa dalam ternyata menjauh dari laut, ke arah daratan. Penjelasannya ada di bawah peta.</li><li>Klik nama gempa terbesar untuk melompat ke lokasinya, atau arahkan penunjuk ke sebuah titik untuk melihat rinciannya.</li></ol>
+    <div class="quake lab-sheet" data-seis>
+      <div class="lab-head quake-head">
+        <form class="quake-filters" data-seis-filters aria-label="Atur peta">
+          <fieldset class="seg">
+            <legend>Wilayah</legend>
+            <label><input type="radio" name="view" value="indonesia" checked><span>Indonesia</span></label>
+            <label><input type="radio" name="view" value="sumatra"><span>Sumatra</span></label>
+          </fieldset>
+          <fieldset class="seg">
+            <legend>Magnitudo</legend>
+            <label><input type="radio" name="mag" value="5" checked><span>M 5+</span></label>
+            <label><input type="radio" name="mag" value="6"><span>M 6+</span></label>
+            <label><input type="radio" name="mag" value="7"><span>M 7+</span></label>
+          </fieldset>
+          <fieldset class="depth-toggle">
+            <legend>Tampilkan kedalaman</legend>
+            <label><input type="checkbox" name="d-dangkal" checked><span style="--dot:#E4572E"></span>Dangkal, &lt; 70 km</label>
+            <label><input type="checkbox" name="d-menengah" checked><span style="--dot:#A8201A"></span>Menengah, 70–300 km</label>
+            <label><input type="checkbox" name="d-dalam" checked><span style="--dot:#5C0A12"></span>Dalam, &gt; 300 km</label>
+          </fieldset>
+        </form>
+        <p class="quake-status" data-seis-status role="status">Peta dimuat saat bagian ini terlihat.</p>
+      </div>
+      <div class="quake-body">
+        <div class="quake-map" data-seis-map role="region" aria-label="Peta seismisitas. Klik peta untuk memperbesar dengan roda tetikus."></div>
+        <div class="quake-side">
+          <div class="legend" aria-label="Keterangan peta">
+            <p class="legend-t">Magnitudo</p>
+            <ul class="legend-mag" aria-hidden="true">
+              <li><span style="--r:3px"></span>5</li>
+              <li><span style="--r:4.8px"></span>6</li>
+              <li><span style="--r:7.7px"></span>7</li>
+              <li><span style="--r:12.3px"></span>8</li>
+            </ul>
+            <p class="legend-t">Garis</p>
+            <ul class="legend-lines">
+              <li><span class="ln ln--sub"></span><button type="button" class="term" data-term="subduksi">Zona subduksi</button> (<button type="button" class="term" data-term="palung">palung</button>)</li>
+              <li><span class="ln ln--ssf"></span><button type="button" class="term" data-term="sesar">Sesar</button> Sumatra (perkiraan)</li>
+            </ul>
+          </div>
+          <p class="legend-t">Gempa terbesar sejak 1976</p>
+          <ol class="quake-list" data-seis-big aria-label="Gempa terbesar. Pilih untuk melihatnya di peta."></ol>
+        </div>
+      </div>
+      <p class="quake-note">Hanya gempa M 5 ke atas dari katalog USGS, 1976 sampai Desember 2026; gempa kecil yang dicatat <button type="button" class="term" data-term="bmkg">BMKG</button> atau jaringan seismik lokal tidak ditampilkan. Data disimpan di situs ini, jadi peta tetap bisa dipakai tanpa internet, kecuali peta dasarnya.</p>
+    </div>
+
+    <div class="tecto">
+      <article>
+        <h3>Tempat lempeng menyusup</h3>
+        <p>Di barat Sumatra dan selatan Jawa, lempeng dasar Samudra Hindia bergerak ke utara beberapa sentimeter per tahun dan menyusup ke bawah Indonesia (<button type="button" class="term" data-term="subduksi">subduksi</button>). Garis hitam di peta menandai <button type="button" class="term" data-term="palung">palung</button>-nya. Gempa terbesar, seperti Aceh 2004 (magnitudo 9,1), terjadi di sini dan bisa memicu <button type="button" class="term" data-term="tsunami">tsunami</button>.</p>
+      </article>
+      <article>
+        <h3>Sesar Sumatra</h3>
+        <p>Pulau Sumatra juga dibelah <button type="button" class="term" data-term="sesar">sesar</button> panjang, sekitar 1.900 km, dari Banda Aceh sampai Lampung (garis putus-putus). Gempanya dangkal dan dekat permukiman, jadi walau magnitudonya lebih kecil bisa sangat merusak.</p>
+      </article>
+      <article>
+        <h3>Kenapa gempa dalam menjauh dari laut</h3>
+        <p>Lempeng yang menyusup tidak turun tegak, tetapi miring seperti papan seluncur ke dalam <button type="button" class="term" data-term="mantel">mantel</button>. Gempa terjadi di dalam lempeng itu, jadi makin jauh dari palung ke arah daratan, makin dalam gempanya (<button type="button" class="term" data-term="wadati-benioff">zona Wadati–Benioff</button>). Di bawah Jawa dan Laut Banda, gempanya bisa lebih dari 600 km dalamnya.</p>
+      </article>
+    </div>
+
+    <figure class="xs lab-sheet" data-seis-xs aria-labelledby="xs-h">
+      <h3 id="xs-h">Irisan bumi di bawah Jawa: lempeng yang menyusup terlihat dari gempanya</h3>
+      <p class="xs-intro">Bayangkan bumi dipotong dari selatan ke utara melewati Pulau Jawa. Tiap titik adalah satu gempa: posisi mendatar adalah jarak dari palung, posisi tegak adalah kedalamannya. Titik-titik membentuk garis miring ke bawah: itulah lempeng yang menyusup.</p>
+      <svg viewBox="0 0 640 340" role="img" aria-label="Diagram kedalaman gempa terhadap jarak dari palung Jawa, untuk gempa di bujur 106 sampai 114 derajat timur. Titik-titik membentuk pita miring dari dekat palung ke kedalaman lebih dari 600 kilometer di bawah Laut Jawa."></svg>
+      <p class="lab-say" data-seis-xs-sum aria-live="polite"></p>
+    </figure>
+    <p class="teach"><strong>Untuk pengajar:</strong> matikan gempa dangkal dan menengah, lalu tanyakan ke mana gempa dalam berkumpul. Bandingkan Sumatra dengan Jawa dan Laut Banda, lalu gunakan penampang Jawa untuk memperkirakan sudut tunjaman lempeng.</p>
+  </div>
+</section>
+
+<section class="section" id="lapangan" aria-labelledby="lapangan-h">
+  <div class="wrap">
+    <div class="section-head">
+      <h2 id="lapangan-h">Seismologi juga kerja lapangan</h2>
+      <p>Data yang diolah di modul-modul ini berasal dari sensor yang dipasang sendiri: menggali lubang, meratakan dan mengarahkan seismometer ke utara, memasang panel surya, lalu kembali mengambil data. Begini kegiatan tim Laboratorium Geohazard TDMRC di lapangan.</p>
+    </div>
+    <div class="field">
+      <!-- FOTO LAPANGAN: ganti berkas assets/img/lapangan/pasang-sensor.jpg dengan foto lain bila perlu; perbarui alt dan keterangannya. -->
+      <figure class="ph ph--lead"><img src="assets/img/lapangan/pasang-sensor.jpg" alt="Seismometer dipasang di lubang tanah, kabelnya tersambung ke perekam data genggam berwarna kuning." loading="lazy" decoding="async"><figcaption>Sensor ditanam di lubang agar terlindung dari angin dan suhu; perekam genggam memeriksa sinyal pertama.</figcaption></figure>
+      <!-- FOTO LAPANGAN: ganti berkas assets/img/lapangan/stasiun-surya.jpg dengan foto lain bila perlu; perbarui alt dan keterangannya. -->
+      <figure class="ph"><img src="assets/img/lapangan/stasiun-surya.jpg" alt="Anggota tim berhelm putih dan rompi hijau berdiri di samping stasiun seismik bertenaga panel surya." loading="lazy" decoding="async"><figcaption>Stasiun sementara bertenaga panel surya.</figcaption></figure>
+      <!-- FOTO LAPANGAN: ganti berkas assets/img/lapangan/cek-sensor-kebun.jpg dengan foto lain bila perlu; perbarui alt dan keterangannya. -->
+      <figure class="ph"><img src="assets/img/lapangan/cek-sensor-kebun.jpg" alt="Anggota tim berhelm putih memeriksa kotak perekam di tengah kebun kopi." loading="lazy" decoding="async"><figcaption>Memeriksa perekam di kebun kopi.</figcaption></figure>
+      <!-- FOTO LAPANGAN: ganti berkas assets/img/lapangan/rekam-lapangan.jpg dengan foto lain bila perlu; perbarui alt dan keterangannya. -->
+      <figure class="ph"><img src="assets/img/lapangan/rekam-lapangan.jpg" alt="Seorang peneliti duduk di lapangan rumput dengan laptop, merekam data dari sensor yang dinaungi payung." loading="lazy" decoding="async"><figcaption>Merekam data langsung di lapangan; payung melindungi sensor dari panas dan hujan.</figcaption></figure>
+      <!-- FOTO LAPANGAN: ganti berkas assets/img/lapangan/persiapan-alat.jpg dengan foto lain bila perlu; perbarui alt dan keterangannya. -->
+      <figure class="ph"><img src="assets/img/lapangan/persiapan-alat.jpg" alt="Puluhan tas kuning berisi sensor seismik disusun di lantai sebelum dibawa ke lapangan." loading="lazy" decoding="async"><figcaption>Puluhan sensor disiapkan sebelum survei.</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="section section--sheet" id="video" aria-labelledby="video-h">
+  <div class="wrap">
+    <div class="section-head">
+      <h2 id="video-h">Tonton juga: tiga video pendek</h2>
+      <p>Video dan animasi pendidikan dari IRIS/EarthScope, berlisensi terbuka CC BY 4.0. Pelengkap untuk kelas, setelah mencoba sendiri di laboratorium di atas. Video dimuat dari server IRIS saat diputar.</p>
+    </div>
+    <div class="vids">
+      <article class="vid">
+        <video controls preload="none" playsinline poster="assets/img/video/p-vs-s.jpg" aria-label="Gelombang P dan S">
+          <source src="https://www.iris.edu/hq/inclass/uploads/videos/A_10_P_vs_S_waves.mp4" type="video/mp4">
+        </video>
+        <h3>Gelombang P dan S</h3>
+        <p>Lingkaran gelombang P (6 km/s) dan S (4 km/s) menyebar dari episenter: kenapa P selalu tiba lebih dulu.</p>
+        <p class="vid-meta">Animasi IRIS, 55 detik, bahasa Inggris · <a href="https://www.iris.edu/hq/inclass/animation/p_wave_vs_s_wave" rel="noopener">Sumber di IRIS</a></p>
+      </article>
+      <article class="vid">
+        <video controls preload="none" playsinline poster="assets/img/video/empat-stasiun.jpg" aria-label="Satu gempa, empat stasiun">
+          <source src="https://www.iris.edu/hq/inclass/uploads/videos/A_006_seismic4stations_4seismogram.mp4" type="video/mp4">
+        </video>
+        <h3>Satu gempa, empat stasiun</h3>
+        <p>Gelombang menjalar melewati bumi dan direkam berbeda di tiap stasiun.</p>
+        <p class="vid-meta">Animasi IRIS, 1 menit 31 detik, bahasa Inggris · <a href="https://www.iris.edu/hq/inclass/animation/4station_seismograph_network_records_a_single_earthquake" rel="noopener">Sumber di IRIS</a></p>
+      </article>
+      <article class="vid">
+        <video controls preload="none" playsinline poster="assets/img/video/slinky.jpg" aria-label="Pegas slinky di kelas">
+          <source src="https://www.iris.edu/hq/inclass/uploads/videos/V_006_seismicslinky.mp4" type="video/mp4">
+        </video>
+        <h3>Pegas slinky di kelas</h3>
+        <p>Untuk pengajar: memperagakan gelombang P dan S dengan pegas mainan.</p>
+        <p class="vid-meta">Video IRIS, 5 menit, bahasa Inggris · <a href="https://www.iris.edu/hq/inclass/video/seismic_slinky_modeling_p_and_s_waves_in_the_classroom" rel="noopener">Sumber di IRIS</a></p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="alur" aria-labelledby="alur-h">
+  <div class="wrap">
+    <div class="section-head">
+      <h2 id="alur-h">Empat tahap, satu jalur</h2>
+      <p>Modul disusun berurutan. Setiap tahap punya warna pita sendiri, jadi kamu selalu tahu sedang di bagian mana. Mulai dari Modul 0 kalau belum pernah koding.</p>
+    </div>
+    <div class="stages">
+    <article class="stage">
+      <h3>Fondasi</h3>
+      <p>Kenali gempa dan siapkan alat kerja: editor, terminal, dan Python. Cocok untuk yang belum pernah koding.</p>
+      <span class="chip chip--1 stage-chip">Tahap 1 · Modul 0–3</span>
+    </article>
+    <article class="stage">
+      <h3>Data dan peta</h3>
+      <p>Gambar peta stasiun dan episenter, lalu kenali SeisComP, sistem yang mengolah data gempa di lab.</p>
+      <span class="chip chip--2 stage-chip">Tahap 2 · Modul 4–5</span>
+    </article>
+    <article class="stage">
+      <h3>Analisis gempa</h3>
+      <p>Tandai fase P dan S, tentukan lokasi gempa, susun katalog, dan pelajari inversi waveform.</p>
+      <span class="chip chip--3 stage-chip">Tahap 3 · Modul 6–7</span>
+    </article>
+    <article class="stage">
+      <h3>Lanjutan</h3>
+      <p>Picking fase otomatis dengan machine learning: SeisBench dan PhaseNet, lalu membandingkannya dengan picking manual.</p>
+      <span class="chip chip--4 stage-chip">Tahap 4 · Modul 8</span>
+    </article>
+    </div>
+  </div>
+</section>
+
+<section class="section modules-band" id="modul" aria-labelledby="modul-h">
+  <div class="wrap">
+    <div class="section-head">
+      <h2 id="modul-h">Sembilan modul</h2>
+      <p>Setiap modul menunjuk ke dokumentasi resmi alatnya. Kerjakan langsung di laptop lab sambil membaca.</p>
+    </div>
+    <div class="log" data-log>
+      <div class="trace" data-trace aria-hidden="true"></div>
+    <section class="group" data-stage="1" aria-labelledby="g1">
+      <div class="group-head"><h3 id="g1">Tahap 1: Fondasi</h3><span class="chip chip--1">Modul 0–3</span></div>
+      <ol class="mods" start="0">
+      <li class="mod" data-no="0" data-stage="1">
+        <a href="modul/modul-0.html">
+          <span class="mod-no" aria-hidden="true">0</span>
+          <div><h4>Dasar seismologi</h4><p>Apa itu gempa, bagaimana gelombang P dan S merambat, dan bagaimana seismometer merekamnya. Istilah di sini dipakai di semua modul berikutnya.</p></div>
+          <ul class="mod-tools" aria-label="Alat dan topik"><li>Gelombang P dan S</li><li>Seismogram</li><li>Magnitudo</li></ul>
+          <span class="mod-go" aria-hidden="true"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5"/></svg></span>
+          <span class="visually-hidden">Modul 0</span>
+          <span class="flag"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 1v10" stroke="currentColor" stroke-width="1.6"/><path d="M3 1.5h7l-2 2.5 2 2.5H3z" fill="currentColor"/></svg> terakhir dibuka</span>
+        </a>
+      </li>
+      <li class="mod" data-no="1" data-stage="1">
+        <a href="modul/modul-1.html">
+          <span class="mod-no" aria-hidden="true">1</span>
+          <div><h4>IDE dan manajemen data</h4><p>Memasang Antigravity IDE, menata folder data, dan masuk ke komputer server lab lewat SSH.</p></div>
+          <ul class="mod-tools" aria-label="Alat dan topik"><li>Antigravity</li><li>SSH</li></ul>
+          <span class="mod-go" aria-hidden="true"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5"/></svg></span>
+          <span class="visually-hidden">Modul 1</span>
+          <span class="flag"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 1v10" stroke="currentColor" stroke-width="1.6"/><path d="M3 1.5h7l-2 2.5 2 2.5H3z" fill="currentColor"/></svg> terakhir dibuka</span>
+        </a>
+      </li>
+      <li class="mod" data-no="2" data-stage="1">
+        <a href="modul/modul-2.html">
+          <span class="mod-no" aria-hidden="true">2</span>
+          <div><h4>Terminal</h4><p>Perintah dasar di baris perintah: berpindah folder, melihat isi berkas, dan menjalankan program.</p></div>
+          <ul class="mod-tools" aria-label="Alat dan topik"><li>bash</li><li>cd</li><li>ls</li></ul>
+          <span class="mod-go" aria-hidden="true"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5"/></svg></span>
+          <span class="visually-hidden">Modul 2</span>
+          <span class="flag"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 1v10" stroke="currentColor" stroke-width="1.6"/><path d="M3 1.5h7l-2 2.5 2 2.5H3z" fill="currentColor"/></svg> terakhir dibuka</span>
+        </a>
+      </li>
+      <li class="mod" data-no="3" data-stage="1">
+        <a href="modul/modul-3.html">
+          <span class="mod-no" aria-hidden="true">3</span>
+          <div><h4>Python</h4><p>Variabel, perulangan, fungsi, dan membaca berkas data: bekal untuk semua skrip pengolahan di modul selanjutnya.</p></div>
+          <ul class="mod-tools" aria-label="Alat dan topik"><li>Python 3</li></ul>
+          <span class="mod-go" aria-hidden="true"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5"/></svg></span>
+          <span class="visually-hidden">Modul 3</span>
+          <span class="flag"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 1v10" stroke="currentColor" stroke-width="1.6"/><path d="M3 1.5h7l-2 2.5 2 2.5H3z" fill="currentColor"/></svg> terakhir dibuka</span>
+        </a>
+      </li>
+      </ol>
+    </section>
+    <section class="group" data-stage="2" aria-labelledby="g2">
+      <div class="group-head"><h3 id="g2">Tahap 2: Data dan peta</h3><span class="chip chip--2">Modul 4–5</span></div>
+      <ol class="mods" start="4">
+      <li class="mod" data-no="4" data-stage="2">
+        <a href="modul/modul-4.html">
+          <span class="mod-no" aria-hidden="true">4</span>
+          <div><h4>Pemetaan</h4><p>Membuat peta stasiun dan episenter gempa dengan GMT 6 dan PyGMT.</p></div>
+          <ul class="mod-tools" aria-label="Alat dan topik"><li>GMT 6</li><li>PyGMT</li></ul>
+          <span class="mod-go" aria-hidden="true"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5"/></svg></span>
+          <span class="visually-hidden">Modul 4</span>
+          <span class="flag"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 1v10" stroke="currentColor" stroke-width="1.6"/><path d="M3 1.5h7l-2 2.5 2 2.5H3z" fill="currentColor"/></svg> terakhir dibuka</span>
+        </a>
+      </li>
+      <li class="mod" data-no="5" data-stage="2">
+        <a href="modul/modul-5.html">
+          <span class="mod-no" aria-hidden="true">5</span>
+          <div><h4>SeisComP</h4><p>Modul-modul SeisComP: mengalirkan data stasiun, deteksi otomatis, dan meninjau event gempa.</p></div>
+          <ul class="mod-tools" aria-label="Alat dan topik"><li>SeisComP</li></ul>
+          <span class="mod-go" aria-hidden="true"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5"/></svg></span>
+          <span class="visually-hidden">Modul 5</span>
+          <span class="flag"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 1v10" stroke="currentColor" stroke-width="1.6"/><path d="M3 1.5h7l-2 2.5 2 2.5H3z" fill="currentColor"/></svg> terakhir dibuka</span>
+        </a>
+      </li>
+      </ol>
+    </section>
+    <section class="group" data-stage="3" aria-labelledby="g3">
+      <div class="group-head"><h3 id="g3">Tahap 3: Analisis gempa</h3><span class="chip chip--3">Modul 6–7</span></div>
+      <ol class="mods" start="6">
+      <li class="mod" data-no="6" data-stage="3">
+        <a href="modul/modul-6.html">
+          <span class="mod-no" aria-hidden="true">6</span>
+          <div><h4>Picking, lokalisasi, dan relokasi</h4><p>Menandai fase P dan S, menentukan hiposenter, lalu merelokasi untuk menyusun katalog gempa.</p></div>
+          <ul class="mod-tools" aria-label="Alat dan topik"><li>Picking P/S</li><li>Lokalisasi</li><li>Relokasi</li></ul>
+          <span class="mod-go" aria-hidden="true"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5"/></svg></span>
+          <span class="visually-hidden">Modul 6</span>
+          <span class="flag"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 1v10" stroke="currentColor" stroke-width="1.6"/><path d="M3 1.5h7l-2 2.5 2 2.5H3z" fill="currentColor"/></svg> terakhir dibuka</span>
+        </a>
+      </li>
+      <li class="mod" data-no="7" data-stage="3">
+        <a href="modul/modul-7.html">
+          <span class="mod-no" aria-hidden="true">7</span>
+          <div><h4>Inversi waveform</h4><p>Grond dan Pyrocko: isi berkas konfigurasi, struktur folder proyek, dan Green’s function store untuk model kerak.</p></div>
+          <ul class="mod-tools" aria-label="Alat dan topik"><li>Grond</li><li>Pyrocko</li></ul>
+          <span class="mod-go" aria-hidden="true"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5"/></svg></span>
+          <span class="visually-hidden">Modul 7</span>
+          <span class="flag"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 1v10" stroke="currentColor" stroke-width="1.6"/><path d="M3 1.5h7l-2 2.5 2 2.5H3z" fill="currentColor"/></svg> terakhir dibuka</span>
+        </a>
+      </li>
+      </ol>
+    </section>
+    <section class="group" data-stage="4" aria-labelledby="g4">
+      <div class="group-head"><h3 id="g4">Tahap 4: Lanjutan</h3><span class="chip chip--4">Modul 8</span></div>
+      <ol class="mods" start="8">
+      <li class="mod" data-no="8" data-stage="4">
+        <a href="modul/modul-8.html">
+          <span class="mod-no" aria-hidden="true">8</span>
+          <div><h4>Machine learning dan deep learning</h4><p>Picking fase otomatis dengan SeisBench dan model PhaseNet.</p></div>
+          <ul class="mod-tools" aria-label="Alat dan topik"><li>SeisBench</li><li>PhaseNet</li></ul>
+          <span class="mod-go" aria-hidden="true"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5"/></svg></span>
+          <span class="visually-hidden">Modul 8</span>
+          <span class="flag"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 1v10" stroke="currentColor" stroke-width="1.6"/><path d="M3 1.5h7l-2 2.5 2 2.5H3z" fill="currentColor"/></svg> terakhir dibuka</span>
+        </a>
+      </li>
+      </ol>
+    </section>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="cara" aria-labelledby="cara-h">
+  <div class="wrap">
+    <div class="section-head">
+      <h2 id="cara-h">Cara belajar di sini</h2>
+      <p>Situs ini teman kerja, bukan bacaan sekali lewat. Bisa dipakai belajar sendiri, bisa juga jadi bahan mengajar.</p>
+    </div>
+    <div class="howto">
+      <article>
+        <h3>Ikuti urutannya</h3>
+        <p>Modul berikutnya memakai istilah dan alat dari modul sebelumnya. Melompat boleh, asal tahu apa yang dilewati.</p>
+      </article>
+      <article>
+        <h3>Ketik sendiri perintahnya</h3>
+        <p>Jangan hanya menyalin. Ketik di terminal, lihat hasilnya, dan ubah sedikit untuk mencoba.</p>
+        <pre class="code"><code><span class="pr">$ </span>cd ~/data/seismik
+<span class="pr">$ </span>ls *.mseed</code></pre>
+      </article>
+      <article>
+        <h3>Buka sumber resminya</h3>
+        <p>Tiap modul menautkan dokumentasi resmi alatnya: GMT, SeisComP, Pyrocko, SeisBench. Biasakan membacanya sejak awal.</p>
+      </article>
+      <article>
+        <h3>Pakai untuk mengajar</h3>
+        <p>Demo gelombang dan lokasi gempa bisa diputar di proyektor kelas. Setiap modul punya latihan dan catatan untuk pengajar. Materinya terbuka: salin, ubah, dan kirim perbaikan ke pengelola modul.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="section section--sheet" id="istilah" aria-labelledby="istilah-h">
+  <div class="wrap">
+    <div class="section-head">
+      <h2 id="istilah-h">Kamus kecil</h2>
+      <p>Istilah yang dipakai di halaman ini, dengan bahasa sehari-hari. Di seluruh halaman, kata bergaris titik-titik bisa disentuh atau diarahkan untuk melihat artinya.</p>
+    </div>
+    <dl class="gloss">
+        <div id="istilah-lempeng"><dt>Lempeng</dt><dd>Potongan raksasa kulit bumi, tebalnya puluhan sampai ratusan kilometer, yang bergeser sangat pelan: beberapa sentimeter per tahun, kira-kira secepat kuku tumbuh.</dd></div>
+        <div id="istilah-sesar"><dt>Sesar (patahan)</dt><dd>Retakan panjang di batuan tempat dua sisinya bisa bergeser. Gempa terjadi saat sesar yang lama "tersangkut" tiba-tiba lepas.</dd></div>
+        <div id="istilah-subduksi"><dt>Subduksi</dt><dd>Tempat satu lempeng menyusup ke bawah lempeng lain. Di barat Sumatra, lempeng dasar Samudra Hindia menyusup ke bawah Pulau Sumatra.</dd></div>
+        <div id="istilah-palung"><dt>Palung</dt><dd>Lembah sangat dalam di dasar laut, tempat lempeng mulai menyusup (subduksi). Palung di barat Aceh dalamnya lebih dari 4 km.</dd></div>
+        <div id="istilah-hiposenter"><dt>Hiposenter</dt><dd>Titik di dalam bumi tempat batuan mulai bergeser saat gempa.</dd></div>
+        <div id="istilah-episenter"><dt>Episenter</dt><dd>Titik di permukaan bumi tepat di atas hiposenter. Lokasi gempa di peta biasanya episenter.</dd></div>
+        <div id="istilah-kedalaman"><dt>Kedalaman gempa</dt><dd>Jarak dari permukaan bumi ke hiposenter. Gempa dangkal (kurang dari 70 km) biasanya lebih terasa daripada gempa dalam.</dd></div>
+        <div id="istilah-gelombang-seismik"><dt>Gelombang seismik</dt><dd>Getaran yang merambat di dalam bumi dari sumber gempa, mirip riak di kolam saat dilempar batu.</dd></div>
+        <div id="istilah-gelombang-p"><dt>Gelombang P</dt><dd>Gelombang pertama (primer). Mendorong dan menarik batuan searah rambatannya. Paling cepat, jadi tiba paling dulu.</dd></div>
+        <div id="istilah-gelombang-s"><dt>Gelombang S</dt><dd>Gelombang kedua (sekunder). Menggoyang batuan ke samping atau naik-turun. Lebih lambat dari P, tetapi biasanya lebih kuat.</dd></div>
+        <div id="istilah-s-p"><dt>Selisih S−P</dt><dd>Selang waktu antara tibanya gelombang S dan gelombang P di satu stasiun. Makin lama selangnya, makin jauh gempanya.</dd></div>
+        <div id="istilah-seismometer"><dt>Seismometer</dt><dd>Alat pencatat getaran tanah. Intinya beban yang digantung pada pegas: saat tanah bergoyang, beban cenderung diam, dan selisih geraknya dicatat.</dd></div>
+        <div id="istilah-seismogram"><dt>Seismogram</dt><dd>Rekaman getaran tanah dari seismometer: garis bergelombang terhadap waktu. Makin besar goyangannya, makin kuat getarannya.</dd></div>
+        <div id="istilah-stasiun"><dt>Stasiun seismik</dt><dd>Tempat seismometer dipasang di lapangan, lengkap dengan perekam data dan sumber listrik, misalnya panel surya.</dd></div>
+        <div id="istilah-magnitudo"><dt>Magnitudo</dt><dd>Angka yang menyatakan besarnya gempa di sumbernya. Satu gempa punya satu magnitudo. Naik satu angka berarti energinya sekitar 32 kali lebih besar.</dd></div>
+        <div id="istilah-intensitas"><dt>Intensitas</dt><dd>Ukuran seberapa kuat guncangan terasa dan seberapa besar kerusakan di suatu tempat. Satu gempa punya banyak nilai intensitas: kuat di dekat sumber, melemah di tempat jauh.</dd></div>
+        <div id="istilah-tsunami"><dt>Tsunami</dt><dd>Gelombang laut sangat besar yang bisa terjadi saat gempa menggeser dasar laut secara tiba-tiba.</dd></div>
+        <div id="istilah-seismisitas"><dt>Seismisitas</dt><dd>Sebaran dan banyaknya gempa di suatu wilayah selama waktu tertentu.</dd></div>
+        <div id="istilah-katalog"><dt>Katalog gempa</dt><dd>Daftar gempa yang pernah tercatat: waktu, lokasi, kedalaman, dan magnitudonya.</dd></div>
+        <div id="istilah-mantel"><dt>Mantel</dt><dd>Lapisan bumi di bawah kulit bumi (kerak). Sangat panas dan, dalam jutaan tahun, mengalir perlahan.</dd></div>
+        <div id="istilah-wadati-benioff"><dt>Zona Wadati–Benioff</dt><dd>Pola gempa yang makin dalam ke arah daratan, karena mengikuti lempeng yang menyusup miring ke dalam bumi.</dd></div>
+        <div id="istilah-batimetri"><dt>Topografi dan batimetri</dt><dd>Topografi adalah tinggi-rendahnya daratan; batimetri adalah dalam-dangkalnya dasar laut.</dd></div>
+        <div id="istilah-redaman"><dt>Peredam</dt><dd>Bagian seismometer yang memperlambat ayunan beban, supaya beban tidak terus berayun setelah getaran berhenti.</dd></div>
+        <div id="istilah-usgs"><dt>USGS</dt><dd>Badan Survei Geologi Amerika Serikat. Menerbitkan katalog gempa seluruh dunia secara terbuka.</dd></div>
+        <div id="istilah-susulan"><dt>Gempa susulan</dt><dd>Gempa-gempa lebih kecil yang terjadi setelah gempa besar, di sekitar tempat yang sama, bisa berlangsung berminggu-minggu sampai bertahun-tahun.</dd></div>
+        <div id="istilah-bahaya"><dt>Peta bahaya gempa</dt><dd>Peta yang menunjukkan daerah mana yang lebih sering atau lebih kuat diguncang gempa, untuk membantu perencanaan bangunan dan kesiapsiagaan.</dd></div>
+        <div id="istilah-bmkg"><dt>BMKG</dt><dd>Badan Meteorologi, Klimatologi, dan Geofisika: lembaga resmi pemantau gempa dan peringatan tsunami di Indonesia.</dd></div>
+    </dl>
+  </div>
+</section>
+
+<section class="section close" id="gabung" aria-labelledby="gabung-h">
+  <div class="wrap close-grid">
+    <h2 id="gabung-h">Mau mendalami seismologi? Bergabunglah dengan Lab Geohazard TDMRC</h2>
+    <div>
+      <p>Kami mencari mahasiswa S1 yang penasaran dengan gempa bumi dan mau belajar sungguh-sungguh: ikut kerja lapangan, mengolah data stasiun, dan menulis tugas akhir di bidang seismologi. Belum pernah koding tidak masalah; mulai dari Modul 0.</p>
+      <ul class="join-list">
+        <li>Ikut memasang dan merawat stasiun seismik di Aceh</li>
+        <li>Belajar SeisComP, picking fase, dan machine learning dengan data nyata</li>
+        <li>Topik tugas akhir dari data lab sendiri</li>
+      </ul>
+      <div class="cta">
+        <a class="btn btn-solid" href="https://www.instagram.com/geohazard.usk/" rel="noopener">Hubungi lewat Instagram @geohazard.usk <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5"/></svg></a>
+        <a class="btn btn-line" href="modul/modul-0.html">Mulai dari Modul 0</a>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+<footer class="foot">
+  <div class="wrap foot-grid">
+    <div class="foot-logos">
+      <img src="assets/img/logo-tdmrc.png" alt="TDMRC, Tsunami and Disaster Mitigation Research Center" width="204" height="60">
+      <span class="foot-rule" aria-hidden="true"></span>
+      <img src="assets/img/logo-geohazard.png" alt="Laboratory of Earthquake Geohazard" width="226" height="54">
+    </div>
+    <p>Modul Seismologi TDMRC · Laboratorium Geohazard, TDMRC · Universitas Syiah Kuala, Banda Aceh. Materi terbuka: boleh dipakai belajar dan mengajar.</p>
+    <p class="foot-credit">Video: IRIS/EarthScope Consortium (CC BY 4.0). Data gempa: USGS. Batas lempeng: Bird (2003) PB2002, ODC-By. Peta dasar: Esri Ocean Basemap (GEBCO, NOAA, dan lainnya). Foto lapangan: Laboratorium Geohazard TDMRC.</p>
+  </div>
+</footer>
+<script src="assets/vendor/leaflet/leaflet.js" defer></script>
+<script src="assets/js/seismo.js" defer></script>
+<script src="assets/js/main.js" defer></script>
+<script src="assets/js/learn.js" defer></script>
+<script src="assets/js/istilah.js" defer></script>
+<script src="assets/js/foto-strip.js" defer></script>
+<script src="assets/data/seismisitas.js" defer></script>
+<script src="assets/js/peta-seismisitas.js" defer></script>
+</body>
+</html>

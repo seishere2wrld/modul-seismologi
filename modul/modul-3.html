@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Modul 3: Python · Modul Seismologi TDMRC</title>
+<meta name="description" content="Variabel, perulangan, fungsi, dan membaca berkas data: bekal untuk semua skrip pengolahan di modul selanjutnya.">
+<meta property="og:title" content="Modul 3: Python · Modul Seismologi TDMRC">
+<meta property="og:description" content="Variabel, perulangan, fungsi, dan membaca berkas data: bekal untuk semua skrip pengolahan di modul selanjutnya.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#FFCD2B">
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..100,700..900&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+<a class="skip" href="#isi">Lewati ke isi</a>
+<header class="mod-cover" data-stage="1">
+  <nav class="topnav wrap" aria-label="Utama">
+  <a class="brand" href="../index.html"><span class="brand-mark">TDMRC</span> <span>Modul Seismologi <small>· USK</small></span></a>
+  <ul>
+    <li><a href="../index.html#gelombang">Belajar</a></li>
+    <li><a href="../index.html#peta">Peta gempa</a></li>
+    <li><a href="../index.html#modul">Modul</a></li>
+    <li><a href="../index.html#gabung">Bergabung</a></li>
+  </ul>
+</nav>
+  <div class="wrap">
+    <p class="crumb"><a href="../index.html#modul">Semua modul</a> / Modul 3</p>
+    <h1>Modul 3: Python</h1>
+    <p class="mod-lede">Variabel, perulangan, fungsi, dan membaca berkas data: bekal untuk semua skrip pengolahan di modul selanjutnya.</p>
+    <span class="chip chip--1">Tahap 1 · Fondasi</span>
+  </div>
+</header>
+<main id="isi" class="wrap doc">
+  <article class="doc-body">
+    <dl class="brief">
+      <div><dt>Tujuan</dt><dd>Menulis skrip Python sederhana, lalu membaca dan menggambar seismogram dengan ObsPy.</dd></div>
+      <div><dt>Bekal</dt><dd>Modul 2. Miniconda atau Anaconda terpasang.</dd></div>
+    </dl>
+    <section id="notebook" aria-labelledby="notebook-h" class="nb-box"><h2 id="notebook-h">Coba di Google Colab</h2>
+      <p>Notebook Python berbahasa Indonesia yang bisa dijalankan di browser, tanpa memasang apa pun. <span data-colab-hint>Unduh notebooknya, buka <a href="https://colab.research.google.com/" rel="noopener">colab.research.google.com</a>, lalu pilih <em>File ▸ Upload notebook</em>.</span></p>
+      <ul class="nb-list"><li><div><strong>Membaca dan memfilter seismogram dengan ObsPy</strong><span>Data gempa Pidie Jaya 2016 di stasiun GE.LHMI, waktu tiba P dan S, selisih S−P.</span></div><div class="nb-act"><a class="btn btn-solid btn-sm" data-colab="notebooks/01_obspy_membaca_memfilter_seismogram.ipynb" href="https://colab.research.google.com/" hidden rel="noopener">Buka di Colab</a><a class="btn btn-line btn-sm" href="../notebooks/01_obspy_membaca_memfilter_seismogram.ipynb" download>Unduh .ipynb</a></div></li></ul>
+    </section>
+    <section id="lingkungan" aria-labelledby="lingkungan-h"><h2 id="lingkungan-h">Menyiapkan lingkungan Python</h2>
+<p>Gunakan lingkungan (<em>environment</em>) conda terpisah untuk setiap proyek, dan pasang paket seismologi dari <strong>conda-forge</strong>. Cara ini menghindari bentrok versi.</p>
+<pre class="code" data-lang="bash"><code><span class="pr">$ </span>conda create -n seis -c conda-forge python=3.11 obspy numpy matplotlib pandas
+<span class="pr">$ </span>conda activate seis
+<span class="pr">$ </span>python --version</code></pre></section>
+    <section id="dasar" aria-labelledby="dasar-h"><h2 id="dasar-h">Dasar Python</h2><pre class="code" data-lang="python"><code><span class="cm"># variabel dan tipe data</span>
+stasiun = &quot;BNDI&quot;          # teks (string)
+vp = 6.0                  # bilangan desimal (km/s)
+picks = [12.4, 15.1, 19.8]  # daftar (list)
+info = {&quot;net&quot;: &quot;GE&quot;, &quot;sta&quot;: &quot;BNDI&quot;, &quot;lat&quot;: 5.55}  # kamus (dict)
+
+<span class="cm"># perulangan dan percabangan</span>
+for t in picks:
+    if t &gt; 15:
+        print(f&quot;pick {t:.1f} s lebih dari 15 s&quot;)
+
+<span class="cm"># fungsi</span>
+def jarak_sp(selisih, vp=6.0, vs=3.5):
+    &quot;&quot;&quot;Perkiraan jarak (km) dari selisih waktu S-P (detik).&quot;&quot;&quot;
+    return selisih * vp * vs / (vp - vs)
+
+print(round(jarak_sp(5.0), 1))   # 42.0</code></pre></section>
+    <section id="berkas" aria-labelledby="berkas-h"><h2 id="berkas-h">Membaca berkas data</h2><pre class="code" data-lang="python"><code>import pandas as pd
+
+<span class="cm"># katalog.csv berkolom: waktu,lat,lon,kedalaman,mag</span>
+kat = pd.read_csv(&quot;katalog.csv&quot;, parse_dates=[&quot;waktu&quot;])
+print(kat.head())
+print(&quot;Jumlah gempa M5+:&quot;, (kat[&quot;mag&quot;] &gt;= 5).sum())
+kat[kat[&quot;kedalaman&quot;] &lt; 70].to_csv(&quot;gempa_dangkal.csv&quot;, index=False)</code></pre></section>
+    <section id="obspy" aria-labelledby="obspy-h"><h2 id="obspy-h">Seismogram pertama dengan ObsPy</h2>
+<p>ObsPy menyertakan contoh data, jadi kamu bisa mencoba tanpa mengunduh apa pun.</p>
+<pre class="code" data-lang="python"><code>from obspy import read
+
+st = read()            # contoh: 3 komponen satu stasiun
+print(st)              # ringkasan: kanal, waktu mulai, laju sampel
+st.plot()              # tampilkan seismogram
+
+st_f = st.copy()
+st_f.filter(&quot;bandpass&quot;, freqmin=1.0, freqmax=10.0)
+st_f.plot()            # bandingkan setelah difilter
+
+<span class="cm"># membaca berkas miniSEED sendiri:</span>
+<span class="cm"># st = read(&quot;data/raw/GE.BNDI..HHZ.D.2026.347&quot;)</span></code></pre></section>
+    <section id="latihan" aria-labelledby="latihan-h" class="exercise"><h2 id="latihan-h">Latihan</h2><ol>
+<li>Ubah fungsi <code>jarak_sp</code> supaya juga menerima daftar selisih dan mengembalikan daftar jarak.</li>
+<li>Dengan <code>st = read()</code>, cetak laju sampel dan jumlah sampel tiap trace (<code>tr.stats.sampling_rate</code>, <code>tr.stats.npts</code>).</li>
+<li>Coba filter 0,5–2 Hz dan 5–20 Hz. Apa yang berubah pada bentuk gelombang?</li>
+</ol></section>
+    <section id="rujukan" aria-labelledby="rujukan-h"><h2 id="rujukan-h">Rujukan</h2><ul><li><a href="https://www.python.org/about/gettingstarted/" rel="noopener">Memulai Python (python.org)</a></li><li><a href="https://docs.obspy.org/tutorial/" rel="noopener">Tutorial ObsPy</a></li></ul></section>
+    <nav class="pager" aria-label="Modul lain"><a href="modul-2.html"><span>← Modul 2</span>Terminal</a><a href="modul-4.html"><span>Modul 4 →</span>Pemetaan</a></nav>
+  </article>
+  <aside class="doc-side">
+    <nav class="toc" aria-label="Isi modul">
+      <p class="toc-t">Isi modul</p>
+      <ol><li><a href="#notebook">Coba di Colab</a></li><li><a href="#lingkungan">Menyiapkan lingkungan Python</a></li><li><a href="#dasar">Dasar Python</a></li><li><a href="#berkas">Membaca berkas data</a></li><li><a href="#obspy">Seismogram pertama dengan ObsPy</a></li><li><a href="#latihan">Latihan</a></li><li><a href="#rujukan">Rujukan</a></li></ol>
+      <p class="toc-t">Alat</p>
+      <ul class="mod-tools"><li>Python 3</li></ul>
+    </nav>
+  </aside>
+</main>
+<footer class="foot">
+  <div class="wrap foot-grid">
+    <div class="foot-logos">
+      <img src="../assets/img/logo-tdmrc.png" alt="TDMRC, Tsunami and Disaster Mitigation Research Center" width="204" height="60">
+      <span class="foot-rule" aria-hidden="true"></span>
+      <img src="../assets/img/logo-geohazard.png" alt="Laboratory of Earthquake Geohazard" width="226" height="54">
+    </div>
+    <p>Modul Seismologi TDMRC · Laboratorium Geohazard, TDMRC · Universitas Syiah Kuala, Banda Aceh. Materi terbuka: boleh dipakai belajar dan mengajar.</p>
+    <p class="foot-credit">Video: IRIS/EarthScope Consortium (CC BY 4.0). Data gempa: USGS. Batas lempeng: Bird (2003) PB2002, ODC-By. Peta dasar: Esri Ocean Basemap (GEBCO, NOAA, dan lainnya). Foto lapangan: Laboratorium Geohazard TDMRC.</p>
+  </div>
+</footer>
+<script>try { localStorage.setItem('tdmrc-modul-terakhir', '3'); } catch (e) {}</script>
+<script src="../assets/js/colab.js" defer></script>
+</body>
+</html>

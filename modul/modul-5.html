@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Modul 5: SeisComP · Modul Seismologi TDMRC</title>
+<meta name="description" content="Modul-modul SeisComP: mengalirkan data stasiun, deteksi otomatis, dan meninjau event gempa.">
+<meta property="og:title" content="Modul 5: SeisComP · Modul Seismologi TDMRC">
+<meta property="og:description" content="Modul-modul SeisComP: mengalirkan data stasiun, deteksi otomatis, dan meninjau event gempa.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#FFCD2B">
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..100,700..900&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+<a class="skip" href="#isi">Lewati ke isi</a>
+<header class="mod-cover" data-stage="2">
+  <nav class="topnav wrap" aria-label="Utama">
+  <a class="brand" href="../index.html"><span class="brand-mark">TDMRC</span> <span>Modul Seismologi <small>· USK</small></span></a>
+  <ul>
+    <li><a href="../index.html#gelombang">Belajar</a></li>
+    <li><a href="../index.html#peta">Peta gempa</a></li>
+    <li><a href="../index.html#modul">Modul</a></li>
+    <li><a href="../index.html#gabung">Bergabung</a></li>
+  </ul>
+</nav>
+  <div class="wrap">
+    <p class="crumb"><a href="../index.html#modul">Semua modul</a> / Modul 5</p>
+    <h1>Modul 5: SeisComP</h1>
+    <p class="mod-lede">Modul-modul SeisComP: mengalirkan data stasiun, deteksi otomatis, dan meninjau event gempa.</p>
+    <span class="chip chip--2">Tahap 2 · Data dan peta</span>
+  </div>
+</header>
+<main id="isi" class="wrap doc">
+  <article class="doc-body">
+    <dl class="brief">
+      <div><dt>Tujuan</dt><dd>Memahami cara kerja SeisComP: dari data stasiun yang mengalir, deteksi otomatis, sampai meninjau dan merilis event gempa.</dd></div>
+      <div><dt>Bekal</dt><dd>Modul 1 dan 2. SeisComP terpasang di komputer Linux atau server lab.</dd></div>
+    </dl>
+    <section id="apa" aria-labelledby="apa-h"><h2 id="apa-h">Apa itu SeisComP</h2>
+<p>SeisComP adalah perangkat lunak pemantauan gempa yang dipakai banyak badan nasional, termasuk BMKG. Ia terdiri atas banyak <strong>modul</strong> kecil yang masing-masing punya satu tugas dan saling berkirim pesan lewat <code>scmaster</code>.</p>
+</section>
+    <section id="alur" aria-labelledby="alur-h"><h2 id="alur-h">Alur data dan modul utama</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>Tahap</th><th>Modul</th><th>Tugas</th></tr></thead>
+<tbody>
+<tr><td>Akuisisi</td><td><code>seedlink</code></td><td>Menerima data real-time dari stasiun</td></tr>
+<tr><td>Arsip</td><td><code>slarchive</code></td><td>Menyimpan data ke arsip SDS</td></tr>
+<tr><td>Picking</td><td><code>scautopick</code></td><td>Mendeteksi kedatangan fase P (dan S) secara otomatis</td></tr>
+<tr><td>Lokasi</td><td><code>scautoloc</code></td><td>Mengasosiasikan pick dan menghitung lokasi awal</td></tr>
+<tr><td>Magnitudo</td><td><code>scamp</code>, <code>scmag</code></td><td>Mengukur amplitudo dan menghitung magnitudo</td></tr>
+<tr><td>Event</td><td><code>scevent</code></td><td>Mengelompokkan solusi menjadi satu event</td></tr>
+<tr><td>Peninjauan</td><td><code>scolv</code></td><td>Analis memeriksa dan memperbaiki pick dan lokasi</td></tr>
+</tbody></table></div>
+<p>Tampilan lain yang sering dipakai: <code>scrttv</code> (jejak gelombang real-time), <code>scmv</code> (peta stasiun dan event), dan <code>scesv</code> (ringkasan event).</p>
+</section>
+    <section id="perintah" aria-labelledby="perintah-h"><h2 id="perintah-h">Perintah sehari-hari</h2><pre class="code" data-lang="bash"><code><span class="pr">$ </span>seiscomp status started      # modul apa saja yang sedang berjalan
+<span class="pr">$ </span>seiscomp start               # jalankan modul yang diaktifkan
+<span class="pr">$ </span>seiscomp enable scautopick   # aktifkan modul
+<span class="pr">$ </span>seiscomp update-config       # terapkan perubahan konfigurasi
+<span class="pr">$ </span>seiscomp exec scconfig       # GUI konfigurasi
+<span class="pr">$ </span>seiscomp exec scolv          # buka peninjau event
+
+<span class="cm"># memasukkan metadata stasiun (StationXML)</span>
+<span class="pr">$ </span>seiscomp exec import_inv fdsnxml stasiun_aceh.xml
+<span class="pr">$ </span>seiscomp update-config</code></pre></section>
+    <section id="tinjau" aria-labelledby="tinjau-h"><h2 id="tinjau-h">Meninjau event di scolv</h2>
+<ol>
+<li>Buka event terbaru dari daftar event.</li>
+<li>Di tab <em>Picker</em>, periksa setiap pick otomatis. Geser pick yang meleset, hapus yang salah, tambahkan pick S di komponen horizontal.</li>
+<li>Tekan <em>Relocate</em> untuk menghitung ulang lokasi, lalu perhatikan RMS residual dan gap azimut.</li>
+<li>Hitung ulang magnitudo, lalu <em>Commit</em> solusi.</li>
+</ol>
+<div class="note note--tip"><strong>Untuk pengajar</strong><p>Satu event lama yang sudah diketahui jawabannya (misalnya dari katalog BMKG) bisa dipakai sebagai latihan: peserta meninjau event yang sama, lalu hasilnya dibandingkan.</p></div></section>
+    <section id="latihan" aria-labelledby="latihan-h" class="exercise"><h2 id="latihan-h">Latihan</h2><ol>
+<li>Jalankan <code>seiscomp status started</code> dan jelaskan tugas tiap modul yang muncul.</li>
+<li>Buka satu event di <code>scolv</code>, catat jumlah fase, RMS, dan gap azimut sebelum dan sesudah kamu memperbaiki pick.</li>
+</ol></section>
+    <section id="rujukan" aria-labelledby="rujukan-h"><h2 id="rujukan-h">Rujukan</h2><ul><li><a href="https://docs.gempa.de/seiscomp/current/base/tutorials.html" rel="noopener">Tutorial SeisComP (gempa)</a></li><li><a href="https://docs.gempa.de/seiscomp/current/apps/scolv.html" rel="noopener">Dokumentasi scolv</a></li></ul></section>
+    <nav class="pager" aria-label="Modul lain"><a href="modul-4.html"><span>← Modul 4</span>Pemetaan</a><a href="modul-6.html"><span>Modul 6 →</span>Picking, lokalisasi, dan relokasi</a></nav>
+  </article>
+  <aside class="doc-side">
+    <nav class="toc" aria-label="Isi modul">
+      <p class="toc-t">Isi modul</p>
+      <ol><li><a href="#apa">Apa itu SeisComP</a></li><li><a href="#alur">Alur data dan modul utama</a></li><li><a href="#perintah">Perintah sehari-hari</a></li><li><a href="#tinjau">Meninjau event di scolv</a></li><li><a href="#latihan">Latihan</a></li><li><a href="#rujukan">Rujukan</a></li></ol>
+      <p class="toc-t">Alat</p>
+      <ul class="mod-tools"><li>SeisComP</li></ul>
+    </nav>
+  </aside>
+</main>
+<footer class="foot">
+  <div class="wrap foot-grid">
+    <div class="foot-logos">
+      <img src="../assets/img/logo-tdmrc.png" alt="TDMRC, Tsunami and Disaster Mitigation Research Center" width="204" height="60">
+      <span class="foot-rule" aria-hidden="true"></span>
+      <img src="../assets/img/logo-geohazard.png" alt="Laboratory of Earthquake Geohazard" width="226" height="54">
+    </div>
+    <p>Modul Seismologi TDMRC · Laboratorium Geohazard, TDMRC · Universitas Syiah Kuala, Banda Aceh. Materi terbuka: boleh dipakai belajar dan mengajar.</p>
+    <p class="foot-credit">Video: IRIS/EarthScope Consortium (CC BY 4.0). Data gempa: USGS. Batas lempeng: Bird (2003) PB2002, ODC-By. Peta dasar: Esri Ocean Basemap (GEBCO, NOAA, dan lainnya). Foto lapangan: Laboratorium Geohazard TDMRC.</p>
+  </div>
+</footer>
+<script>try { localStorage.setItem('tdmrc-modul-terakhir', '5'); } catch (e) {}</script>
+<script src="../assets/js/colab.js" defer></script>
+</body>
+</html>

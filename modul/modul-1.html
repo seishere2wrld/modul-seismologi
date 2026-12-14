@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Modul 1: IDE dan manajemen data · Modul Seismologi TDMRC</title>
+<meta name="description" content="Memasang Antigravity IDE, menata folder data, dan masuk ke komputer server lab lewat SSH.">
+<meta property="og:title" content="Modul 1: IDE dan manajemen data · Modul Seismologi TDMRC">
+<meta property="og:description" content="Memasang Antigravity IDE, menata folder data, dan masuk ke komputer server lab lewat SSH.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#FFCD2B">
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..100,700..900&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+<a class="skip" href="#isi">Lewati ke isi</a>
+<header class="mod-cover" data-stage="1">
+  <nav class="topnav wrap" aria-label="Utama">
+  <a class="brand" href="../index.html"><span class="brand-mark">TDMRC</span> <span>Modul Seismologi <small>· USK</small></span></a>
+  <ul>
+    <li><a href="../index.html#gelombang">Belajar</a></li>
+    <li><a href="../index.html#peta">Peta gempa</a></li>
+    <li><a href="../index.html#modul">Modul</a></li>
+    <li><a href="../index.html#gabung">Bergabung</a></li>
+  </ul>
+</nav>
+  <div class="wrap">
+    <p class="crumb"><a href="../index.html#modul">Semua modul</a> / Modul 1</p>
+    <h1>Modul 1: IDE dan manajemen data</h1>
+    <p class="mod-lede">Memasang Antigravity IDE, menata folder data, dan masuk ke komputer server lab lewat SSH.</p>
+    <span class="chip chip--1">Tahap 1 · Fondasi</span>
+  </div>
+</header>
+<main id="isi" class="wrap doc">
+  <article class="doc-body">
+    <dl class="brief">
+      <div><dt>Tujuan</dt><dd>Memasang editor kerja (IDE), menata folder proyek dan data seismik dengan rapi, dan masuk ke komputer server lewat SSH.</dd></div>
+      <div><dt>Bekal</dt><dd>Modul 0. Laptop dengan macOS, Linux, atau Windows.</dd></div>
+    </dl>
+    <section id="ide" aria-labelledby="ide-h"><h2 id="ide-h">Memasang Antigravity IDE</h2>
+<p>IDE (<em>Integrated Development Environment</em>) adalah tempat kamu menulis skrip, membuka terminal, dan melihat berkas proyek dalam satu jendela. Di modul ini kita memakai <strong>Antigravity</strong>; editor lain seperti VS Code juga bisa, langkahnya mirip.</p>
+<ol>
+<li>Buka halaman unduhan resmi Antigravity dan pilih versi untuk sistem operasimu.</li>
+<li>Pasang seperti aplikasi biasa, lalu buka.</li>
+<li>Pilih <em>Open Folder</em> dan buka folder proyekmu (lihat bagian berikut).</li>
+<li>Buka terminal bawaan IDE. Semua perintah di modul-modul berikutnya bisa dijalankan dari sini.</li>
+<li>Pasang dukungan bahasa Python bila ditawarkan, supaya skrip diberi warna dan pemeriksaan kesalahan.</li>
+</ol>
+</section>
+    <section id="folder" aria-labelledby="folder-h"><h2 id="folder-h">Menata folder proyek</h2>
+<p>Data seismik cepat menumpuk: ribuan berkas per stasiun per hari. Sejak awal, pisahkan data mentah dari hasil olahan, dan jangan pernah mengubah data mentah.</p>
+<pre class="code" data-lang="text"><code>proyek-gempa/
+├── data/
+│   ├── raw/          # miniSEED asli, jangan diubah
+│   └── processed/    # hasil filter, potongan event
+├── metadata/         # StationXML, daftar stasiun
+├── scripts/          # skrip Python dan shell
+├── figures/          # peta dan grafik
+└── README.md         # catatan: sumber data, tanggal, langkah</code></pre>
+<p>Arsip data jangka panjang biasanya memakai struktur <strong>SDS</strong> (SeisComP Data Structure): <code>TAHUN/JARINGAN/STASIUN/KANAL.D/JARINGAN.STASIUN.LOKASI.KANAL.D.TAHUN.HARI</code>. Contoh: <code>2026/GE/BNDI/HHZ.D/GE.BNDI..HHZ.D.2026.347</code>, dengan 347 adalah hari ke-347 dalam tahun itu. ObsPy dan SeisComP bisa membaca struktur ini langsung.</p>
+</section>
+    <section id="ssh" aria-labelledby="ssh-h"><h2 id="ssh-h">Masuk ke server dengan SSH</h2>
+<p>Pengolahan data besar dilakukan di komputer server lab, bukan di laptop. SSH (<em>secure shell</em>) membuka terminal di komputer lain secara aman.</p>
+<pre class="code" data-lang="bash"><code><span class="cm"># membuat pasangan kunci (sekali saja, di laptop)</span>
+<span class="pr">$ </span>ssh-keygen -t ed25519 -C &quot;nama@laptop&quot;
+
+<span class="cm"># mengirim kunci publik ke server, agar tidak perlu kata sandi tiap kali</span>
+<span class="pr">$ </span>ssh-copy-id nama@alamat-server
+
+<span class="cm"># masuk ke server</span>
+<span class="pr">$ </span>ssh nama@alamat-server
+
+<span class="cm"># menyalin data dari server ke laptop</span>
+<span class="pr">$ </span>rsync -avh --progress nama@alamat-server:/data/proyek/figures/ ./figures/</code></pre>
+<p>Supaya tidak mengetik alamat panjang, simpan singkatan di <code>~/.ssh/config</code>:</p>
+<pre class="code" data-lang="text"><code>Host lab
+    HostName alamat-server
+    User nama
+    IdentityFile ~/.ssh/id_ed25519</code></pre><p>Setelah itu cukup <code>ssh lab</code>.</p><div class="note note--warn"><strong>Jaga kunci privat</strong><p>Berkas <code>~/.ssh/id_ed25519</code> (tanpa .pub) adalah kunci privat. Jangan pernah dikirim ke orang lain atau diunggah ke GitHub.</p></div></section>
+    <section id="latihan" aria-labelledby="latihan-h" class="exercise"><h2 id="latihan-h">Latihan</h2><ol>
+<li>Buat folder <code>proyek-gempa</code> dengan struktur di atas dan isi <code>README.md</code> dengan tanggal hari ini.</li>
+<li>Buat kunci SSH dan tulis singkatan <code>Host</code> untuk server yang kamu pakai.</li>
+<li>Tuliskan jalur SDS untuk stasiun <code>BNDI</code> jaringan <code>GE</code>, kanal <code>HHE</code>, tanggal 1 Februari 2026 (hari ke-32).</li>
+</ol></section>
+    <section id="rujukan" aria-labelledby="rujukan-h"><h2 id="rujukan-h">Rujukan</h2><ul><li><a href="https://antigravity.google/download" rel="noopener">Unduh Antigravity</a></li><li><a href="https://www.seiscomp.de/doc/base/concepts/waveformarchives.html" rel="noopener">SDS: SeisComP Data Structure</a></li></ul></section>
+    <nav class="pager" aria-label="Modul lain"><a href="modul-0.html"><span>← Modul 0</span>Dasar seismologi</a><a href="modul-2.html"><span>Modul 2 →</span>Terminal</a></nav>
+  </article>
+  <aside class="doc-side">
+    <nav class="toc" aria-label="Isi modul">
+      <p class="toc-t">Isi modul</p>
+      <ol><li><a href="#ide">Memasang Antigravity IDE</a></li><li><a href="#folder">Menata folder proyek</a></li><li><a href="#ssh">Masuk ke server dengan SSH</a></li><li><a href="#latihan">Latihan</a></li><li><a href="#rujukan">Rujukan</a></li></ol>
+      <p class="toc-t">Alat</p>
+      <ul class="mod-tools"><li>Antigravity</li><li>SSH</li></ul>
+    </nav>
+  </aside>
+</main>
+<footer class="foot">
+  <div class="wrap foot-grid">
+    <div class="foot-logos">
+      <img src="../assets/img/logo-tdmrc.png" alt="TDMRC, Tsunami and Disaster Mitigation Research Center" width="204" height="60">
+      <span class="foot-rule" aria-hidden="true"></span>
+      <img src="../assets/img/logo-geohazard.png" alt="Laboratory of Earthquake Geohazard" width="226" height="54">
+    </div>
+    <p>Modul Seismologi TDMRC · Laboratorium Geohazard, TDMRC · Universitas Syiah Kuala, Banda Aceh. Materi terbuka: boleh dipakai belajar dan mengajar.</p>
+    <p class="foot-credit">Video: IRIS/EarthScope Consortium (CC BY 4.0). Data gempa: USGS. Batas lempeng: Bird (2003) PB2002, ODC-By. Peta dasar: Esri Ocean Basemap (GEBCO, NOAA, dan lainnya). Foto lapangan: Laboratorium Geohazard TDMRC.</p>
+  </div>
+</footer>
+<script>try { localStorage.setItem('tdmrc-modul-terakhir', '1'); } catch (e) {}</script>
+<script src="../assets/js/colab.js" defer></script>
+</body>
+</html>

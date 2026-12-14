@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Modul 2: Terminal · Modul Seismologi TDMRC</title>
+<meta name="description" content="Perintah dasar di baris perintah: berpindah folder, melihat isi berkas, dan menjalankan program.">
+<meta property="og:title" content="Modul 2: Terminal · Modul Seismologi TDMRC">
+<meta property="og:description" content="Perintah dasar di baris perintah: berpindah folder, melihat isi berkas, dan menjalankan program.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#FFCD2B">
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..100,700..900&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+<a class="skip" href="#isi">Lewati ke isi</a>
+<header class="mod-cover" data-stage="1">
+  <nav class="topnav wrap" aria-label="Utama">
+  <a class="brand" href="../index.html"><span class="brand-mark">TDMRC</span> <span>Modul Seismologi <small>· USK</small></span></a>
+  <ul>
+    <li><a href="../index.html#gelombang">Belajar</a></li>
+    <li><a href="../index.html#peta">Peta gempa</a></li>
+    <li><a href="../index.html#modul">Modul</a></li>
+    <li><a href="../index.html#gabung">Bergabung</a></li>
+  </ul>
+</nav>
+  <div class="wrap">
+    <p class="crumb"><a href="../index.html#modul">Semua modul</a> / Modul 2</p>
+    <h1>Modul 2: Terminal</h1>
+    <p class="mod-lede">Perintah dasar di baris perintah: berpindah folder, melihat isi berkas, dan menjalankan program.</p>
+    <span class="chip chip--1">Tahap 1 · Fondasi</span>
+  </div>
+</header>
+<main id="isi" class="wrap doc">
+  <article class="doc-body">
+    <dl class="brief">
+      <div><dt>Tujuan</dt><dd>Bekerja dengan terminal: berpindah folder, melihat dan mencari berkas, menyalin data, dan menjalankan program.</dd></div>
+      <div><dt>Bekal</dt><dd>Modul 1. Terminal terbuka di IDE atau aplikasi Terminal.</dd></div>
+    </dl>
+    <section id="dasar" aria-labelledby="dasar-h"><h2 id="dasar-h">Perintah dasar</h2>
+<p>Terminal menerima perintah teks. Huruf besar dan kecil dibedakan. Tanda <code>$</code> di contoh berikut hanya penanda; jangan ikut diketik.</p>
+<pre class="code" data-lang="bash"><code><span class="pr">$ </span>pwd                 # di folder mana saya sekarang?
+<span class="pr">$ </span>ls -lh              # daftar isi folder, dengan ukuran
+<span class="pr">$ </span>cd data/raw         # masuk ke folder
+<span class="pr">$ </span>cd ..               # naik satu tingkat
+<span class="pr">$ </span>cd ~                # kembali ke folder rumah
+<span class="pr">$ </span>mkdir -p data/processed/2026   # buat folder (beserta induknya)</code></pre></section>
+    <section id="berkas" aria-labelledby="berkas-h"><h2 id="berkas-h">Menyalin, memindah, menghapus</h2><pre class="code" data-lang="bash"><code><span class="pr">$ </span>cp stasiun.txt metadata/          # salin
+<span class="pr">$ </span>cp -r data/raw cadangan_raw       # salin satu folder
+<span class="pr">$ </span>mv hasil.png figures/             # pindah atau ganti nama
+<span class="pr">$ </span>rm berkas_salah.txt               # hapus, TIDAK masuk tempat sampah</code></pre><div class="note note--warn"><strong>Hati-hati dengan rm</strong><p>Perintah <code>rm</code> menghapus permanen. Jangan pernah menjalankan <code>rm -r</code> di folder data mentah. Biasakan <code>ls</code> dulu untuk memastikan apa yang akan dihapus.</p></div></section>
+    <section id="melihat" aria-labelledby="melihat-h"><h2 id="melihat-h">Melihat dan mencari isi</h2><pre class="code" data-lang="bash"><code><span class="pr">$ </span>head -n 5 katalog.csv            # 5 baris pertama
+<span class="pr">$ </span>less katalog.csv                 # baca berkas panjang (keluar: q)
+<span class="pr">$ </span>wc -l katalog.csv                # hitung baris
+<span class="pr">$ </span>grep &quot;BNDI&quot; stasiun.txt          # cari baris yang memuat BNDI
+<span class="pr">$ </span>ls data/raw/*.mseed | wc -l      # berapa berkas miniSEED?
+<span class="pr">$ </span>find data -name &quot;*HHZ*&quot; -size +1M   # cari berkas kanal HHZ &gt; 1 MB</code></pre><p>Tanda <code>|</code> (pipa) mengalirkan hasil satu perintah ke perintah berikutnya. Tanda <code>&gt;</code> menyimpan hasil ke berkas: <code>grep "BNDI" stasiun.txt &gt; bndi.txt</code>.</p></section>
+    <section id="program" aria-labelledby="program-h"><h2 id="program-h">Menjalankan program dan skrip</h2><pre class="code" data-lang="bash"><code><span class="pr">$ </span>python scripts/plot_gempa.py      # jalankan skrip Python
+<span class="pr">$ </span>chmod +x scripts/unduh.sh         # jadikan skrip shell bisa dijalankan
+<span class="pr">$ </span>./scripts/unduh.sh
+
+<span class="cm"># proses panjang di server: tetap jalan walau SSH terputus</span>
+<span class="pr">$ </span>nohup python scripts/picking.py &gt; picking.log 2&gt;&amp;1 &amp;
+<span class="pr">$ </span>tail -f picking.log               # pantau log (keluar: Ctrl+C)</code></pre><p>Lupa cara memakai perintah? Ketik <code>man ls</code> atau <code>ls --help</code>.</p></section>
+    <section id="latihan" aria-labelledby="latihan-h" class="exercise"><h2 id="latihan-h">Latihan</h2><ol>
+<li>Buat folder <code>latihan/2026</code>, masuk ke dalamnya, dan tampilkan jalur lengkapnya dengan <code>pwd</code>.</li>
+<li>Buat berkas <code>stasiun.txt</code> berisi tiga baris nama stasiun, lalu hitung barisnya dengan <code>wc -l</code>.</li>
+<li>Gunakan <code>grep</code> dan <code>&gt;</code> untuk menyimpan satu stasiun ke berkas baru.</li>
+</ol></section>
+    <section id="rujukan" aria-labelledby="rujukan-h"><h2 id="rujukan-h">Rujukan</h2><ul><li><a href="https://ubuntu.com/tutorials/command-line-for-beginners" rel="noopener">Tutorial command line Ubuntu</a></li></ul></section>
+    <nav class="pager" aria-label="Modul lain"><a href="modul-1.html"><span>← Modul 1</span>IDE dan manajemen data</a><a href="modul-3.html"><span>Modul 3 →</span>Python</a></nav>
+  </article>
+  <aside class="doc-side">
+    <nav class="toc" aria-label="Isi modul">
+      <p class="toc-t">Isi modul</p>
+      <ol><li><a href="#dasar">Perintah dasar</a></li><li><a href="#berkas">Menyalin, memindah, menghapus</a></li><li><a href="#melihat">Melihat dan mencari isi</a></li><li><a href="#program">Menjalankan program dan skrip</a></li><li><a href="#latihan">Latihan</a></li><li><a href="#rujukan">Rujukan</a></li></ol>
+      <p class="toc-t">Alat</p>
+      <ul class="mod-tools"><li>bash</li><li>cd</li><li>ls</li></ul>
+    </nav>
+  </aside>
+</main>
+<footer class="foot">
+  <div class="wrap foot-grid">
+    <div class="foot-logos">
+      <img src="../assets/img/logo-tdmrc.png" alt="TDMRC, Tsunami and Disaster Mitigation Research Center" width="204" height="60">
+      <span class="foot-rule" aria-hidden="true"></span>
+      <img src="../assets/img/logo-geohazard.png" alt="Laboratory of Earthquake Geohazard" width="226" height="54">
+    </div>
+    <p>Modul Seismologi TDMRC · Laboratorium Geohazard, TDMRC · Universitas Syiah Kuala, Banda Aceh. Materi terbuka: boleh dipakai belajar dan mengajar.</p>
+    <p class="foot-credit">Video: IRIS/EarthScope Consortium (CC BY 4.0). Data gempa: USGS. Batas lempeng: Bird (2003) PB2002, ODC-By. Peta dasar: Esri Ocean Basemap (GEBCO, NOAA, dan lainnya). Foto lapangan: Laboratorium Geohazard TDMRC.</p>
+  </div>
+</footer>
+<script>try { localStorage.setItem('tdmrc-modul-terakhir', '2'); } catch (e) {}</script>
+<script src="../assets/js/colab.js" defer></script>
+</body>
+</html>

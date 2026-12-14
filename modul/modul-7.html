@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Modul 7: Inversi waveform · Modul Seismologi TDMRC</title>
+<meta name="description" content="Grond dan Pyrocko: isi berkas konfigurasi, struktur folder proyek, dan Green’s function store untuk model kerak.">
+<meta property="og:title" content="Modul 7: Inversi waveform · Modul Seismologi TDMRC">
+<meta property="og:description" content="Grond dan Pyrocko: isi berkas konfigurasi, struktur folder proyek, dan Green’s function store untuk model kerak.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#FFCD2B">
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..100,700..900&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+<a class="skip" href="#isi">Lewati ke isi</a>
+<header class="mod-cover" data-stage="3">
+  <nav class="topnav wrap" aria-label="Utama">
+  <a class="brand" href="../index.html"><span class="brand-mark">TDMRC</span> <span>Modul Seismologi <small>· USK</small></span></a>
+  <ul>
+    <li><a href="../index.html#gelombang">Belajar</a></li>
+    <li><a href="../index.html#peta">Peta gempa</a></li>
+    <li><a href="../index.html#modul">Modul</a></li>
+    <li><a href="../index.html#gabung">Bergabung</a></li>
+  </ul>
+</nav>
+  <div class="wrap">
+    <p class="crumb"><a href="../index.html#modul">Semua modul</a> / Modul 7</p>
+    <h1>Modul 7: Inversi waveform</h1>
+    <p class="mod-lede">Grond dan Pyrocko: isi berkas konfigurasi, struktur folder proyek, dan Green’s function store untuk model kerak.</p>
+    <span class="chip chip--3">Tahap 3 · Analisis gempa</span>
+  </div>
+</header>
+<main id="isi" class="wrap doc">
+  <article class="doc-body">
+    <dl class="brief">
+      <div><dt>Tujuan</dt><dd>Memahami inversi waveform untuk sumber gempa dengan Pyrocko dan Grond: isi berkas konfigurasi, struktur folder proyek, dan Green’s function store untuk model kerak.</dd></div>
+      <div><dt>Bekal</dt><dd>Modul 3 dan 6.</dd></div>
+    </dl>
+    <section id="ide" aria-labelledby="ide-h"><h2 id="ide-h">Ide dasar inversi waveform</h2>
+<p>Inversi waveform mencari parameter sumber gempa (lokasi pusat, kedalaman, waktu, magnitudo, dan <strong>tensor momen</strong> yang menggambarkan arah patahan) dengan cara membandingkan seismogram pengamatan dengan seismogram sintetis. Sintetis dihitung dari <strong>Green’s function</strong>: respons bumi di setiap stasiun terhadap sumber titik, untuk model kecepatan tertentu.</p>
+<p><strong>Pyrocko</strong> adalah pustaka Python untuk seismologi (membaca data, menghitung sintetis, alat bantu). <strong>Grond</strong> adalah kerangka inversi probabilistik di atas Pyrocko.</p>
+</section>
+    <section id="pasang" aria-labelledby="pasang-h"><h2 id="pasang-h">Pemasangan</h2><pre class="code" data-lang="bash"><code><span class="pr">$ </span>conda create -n grond -c conda-forge -c pyrocko python=3.11 pyrocko
+<span class="pr">$ </span>conda activate grond
+<span class="pr">$ </span>pip install grond
+<span class="pr">$ </span>grond version</code></pre></section>
+    <section id="gfstore" aria-labelledby="gfstore-h"><h2 id="gfstore-h">Green’s function store</h2>
+<p>Green’s function disimpan dalam satu folder yang disebut <strong>store</strong>. Store dibuat dengan alat <code>fomosto</code> dari Pyrocko, berdasarkan model kecepatan kerak (misalnya dari CRUST 2.0 atau model lokal), atau diunduh bila sudah tersedia.</p>
+<pre class="code" data-lang="bash"><code><span class="pr">$ </span>fomosto init qseis.2006a aceh_crust     # store baru, metode QSEIS
+<span class="pr">$ </span>cd aceh_crust
+<span class="cm"># sunting berkas config: model kecepatan, rentang jarak &amp; kedalaman, laju sampel</span>
+<span class="pr">$ </span>fomosto ttt                              # tabel waktu tempuh
+<span class="pr">$ </span>fomosto build                            # hitung Green&#x27;s function (lama)</code></pre><div class="note note--warn"><strong>Ukuran dan waktu</strong><p>Store bisa berukuran puluhan GB dan butuh berjam-jam untuk dibangun. Mulailah dengan rentang jarak dan kedalaman sekecil mungkin yang masih mencakup stasiun dan gempa yang dipelajari.</p></div></section>
+    <section id="folder" aria-labelledby="folder-h"><h2 id="folder-h">Struktur folder proyek Grond</h2><pre class="code" data-lang="text"><code>proyek-grond/
+├── config/        # berkas .gronf: semua pengaturan inversi
+├── data/
+│   └── events/
+│       └── &lt;nama_event&gt;/
+│           ├── event.txt          # lokasi &amp; waktu awal
+│           └── waveforms/         # miniSEED, stasiun, respons alat
+├── gf_stores/     # Green&#x27;s function store
+└── runs/          # hasil inversi</code></pre></section>
+    <section id="konfig" aria-labelledby="konfig-h"><h2 id="konfig-h">Isi berkas konfigurasi</h2>
+<p>Berkas <code>.gronf</code> berformat YAML dan terdiri dari beberapa bagian:</p>
+<ul>
+<li><code>dataset_config</code>: lokasi berkas event, waveform, daftar stasiun, dan respons alat.</li>
+<li><code>target_groups</code>: data apa yang dicocokkan, misalnya komponen Z, R, T dengan filter frekuensi tertentu, rentang jarak stasiun, dan store yang dipakai.</li>
+<li><code>problem_config</code>: parameter sumber yang dicari beserta rentangnya (pergeseran waktu, utara, timur, kedalaman, magnitudo, komponen tensor momen).</li>
+<li><code>analyser_configs</code>: menimbang bobot data sebelum inversi.</li>
+<li><code>optimiser_config</code>: algoritma pencarian dan jumlah iterasinya.</li>
+<li><code>engine_config</code>: folder tempat store disimpan.</li>
+</ul>
+<pre class="code" data-lang="bash"><code><span class="pr">$ </span>grond init list                                  # contoh proyek yang tersedia
+<span class="pr">$ </span>grond check config/regional_cmt.gronf &lt;nama_event&gt;
+<span class="pr">$ </span>grond go config/regional_cmt.gronf &lt;nama_event&gt;
+<span class="pr">$ </span>grond report runs/&lt;nama_run&gt;                    # laporan HTML hasil inversi</code></pre></section>
+    <section id="latihan" aria-labelledby="latihan-h" class="exercise"><h2 id="latihan-h">Latihan</h2><ol>
+<li>Jalankan <code>grond init list</code> dan buat satu proyek contoh. Telusuri isi foldernya dan cocokkan dengan struktur di atas.</li>
+<li>Di berkas <code>.gronf</code> contoh, temukan rentang kedalaman dan filter frekuensi yang dipakai. Apa akibatnya bila rentang kedalaman terlalu sempit?</li>
+</ol></section>
+    <section id="rujukan" aria-labelledby="rujukan-h"><h2 id="rujukan-h">Rujukan</h2><ul><li><a href="https://pyrocko.org/" rel="noopener">Situs Pyrocko</a></li><li><a href="https://pyrocko.org/grond/docs/current/" rel="noopener">Dokumentasi Grond</a></li></ul></section>
+    <nav class="pager" aria-label="Modul lain"><a href="modul-6.html"><span>← Modul 6</span>Picking, lokalisasi, dan relokasi</a><a href="modul-8.html"><span>Modul 8 →</span>Machine learning dan deep learning</a></nav>
+  </article>
+  <aside class="doc-side">
+    <nav class="toc" aria-label="Isi modul">
+      <p class="toc-t">Isi modul</p>
+      <ol><li><a href="#ide">Ide dasar inversi waveform</a></li><li><a href="#pasang">Pemasangan</a></li><li><a href="#gfstore">Green’s function store</a></li><li><a href="#folder">Struktur folder proyek Grond</a></li><li><a href="#konfig">Isi berkas konfigurasi</a></li><li><a href="#latihan">Latihan</a></li><li><a href="#rujukan">Rujukan</a></li></ol>
+      <p class="toc-t">Alat</p>
+      <ul class="mod-tools"><li>Grond</li><li>Pyrocko</li></ul>
+    </nav>
+  </aside>
+</main>
+<footer class="foot">
+  <div class="wrap foot-grid">
+    <div class="foot-logos">
+      <img src="../assets/img/logo-tdmrc.png" alt="TDMRC, Tsunami and Disaster Mitigation Research Center" width="204" height="60">
+      <span class="foot-rule" aria-hidden="true"></span>
+      <img src="../assets/img/logo-geohazard.png" alt="Laboratory of Earthquake Geohazard" width="226" height="54">
+    </div>
+    <p>Modul Seismologi TDMRC · Laboratorium Geohazard, TDMRC · Universitas Syiah Kuala, Banda Aceh. Materi terbuka: boleh dipakai belajar dan mengajar.</p>
+    <p class="foot-credit">Video: IRIS/EarthScope Consortium (CC BY 4.0). Data gempa: USGS. Batas lempeng: Bird (2003) PB2002, ODC-By. Peta dasar: Esri Ocean Basemap (GEBCO, NOAA, dan lainnya). Foto lapangan: Laboratorium Geohazard TDMRC.</p>
+  </div>
+</footer>
+<script>try { localStorage.setItem('tdmrc-modul-terakhir', '7'); } catch (e) {}</script>
+<script src="../assets/js/colab.js" defer></script>
+</body>
+</html>
